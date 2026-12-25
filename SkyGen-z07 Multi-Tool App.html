@@ -1,0 +1,3772 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="galaxy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="SkyGen-z07 — Create • Generate • Validate. Platform digital tools modern dengan WhatsApp Diagnostic dan QR Generator yang responsif dan siap PWA." />
+  <meta name="theme-color" id="meta-theme-color" content="#050614" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SkyGen-z07" />
+  <title>SkyGen-z07 — Create • Generate • Validate</title>
+
+  <!-- Dynamic SVG App Icon for Favicon & Apple Touch Icon -->
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300f5ff'/%3E%3Cstop offset='50%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%23ff2a9d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='%23050614'/%3E%3Crect x='10' y='10' width='108' height='108' rx='22' fill='none' stroke='url(%23g)' stroke-width='6'/%3E%3Cpath d='M36 44L64 28L92 44V84L64 100L36 84Z' fill='url(%23g)' opacity='0.25'/%3E%3Cpath d='M36 44L64 28L92 44V84L64 100L36 84Z' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linejoin='round'/%3E%3Ctext x='64' y='73' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='28' fill='%23ffffff'%3EZ07%3C/text%3E%3C/svg%3E" />
+  <link id="apple-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300f5ff'/%3E%3Cstop offset='100%25' stop-color='%23ff2a9d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='24' fill='%23050614'/%3E%3Ctext x='64' y='76' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='44' fill='url(%23g)'%3EZ07%3C/text%3E%3C/svg%3E" />
+  <link id="pwa-manifest" rel="manifest" href="" />
+
+  <!-- Tailwind CSS CDN for responsive grid & utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts for all 5 themes (graceful system fallbacks when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+
+  <!-- Optional CDN libraries (non-blocking: built-in pure-JS engines run seamlessly offline) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+
+  <style>
+    /* =====================================================================
+       SKYGEN-Z07 DESIGN TOKEN SYSTEM & 5 GLOBAL THEMES
+       Every page, modal, header, footer, button, input, and background
+       reacts directly to [data-theme] on <html>.
+    ===================================================================== */
+
+    :root {
+      /* Default fallback tokens (Anime Galaxy) */
+      --bg-base: #040614;
+      --bg-surface: rgba(13, 18, 46, 0.72);
+      --bg-surface-strong: rgba(15, 22, 58, 0.92);
+      --bg-input: rgba(7, 11, 30, 0.85);
+      --text-primary: #f1f5ff;
+      --text-secondary: #a5b4fc;
+      --text-muted: #7c89b8;
+      --accent-1: #00f5ff;
+      --accent-2: #a855f7;
+      --accent-3: #ff2a9d;
+      --accent-text: #040614;
+      --border-color: rgba(0, 245, 255, 0.32);
+      --border-width: 1.5px;
+      --radius-card: 20px;
+      --radius-btn: 14px;
+      --radius-input: 12px;
+      --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 245, 255, 0.12);
+      --shadow-btn: 0 6px 24px rgba(0, 245, 255, 0.3);
+      --font-display: 'Orbitron', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --backdrop-blur: blur(16px);
+      --header-bg: rgba(5, 8, 26, 0.78);
+      --footer-bg: rgba(4, 6, 20, 0.85);
+      --badge-bg: rgba(0, 245, 255, 0.14);
+      --badge-text: #7ef9ff;
+      --ok-bg: rgba(16, 185, 129, 0.16);
+      --ok-border: #10b981;
+      --ok-text: #6ee7b7;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --warn-border: #f59e0b;
+      --warn-text: #fcd34d;
+      --err-bg: rgba(239, 68, 68, 0.16);
+      --err-border: #ef4444;
+      --err-text: #fca5a5;
+    }
+
+    /* ---------------- THEME 1: ANIME GALAXY ---------------- */
+    [data-theme="galaxy"] {
+      --bg-base: #040614;
+      --bg-surface: rgba(12, 17, 46, 0.68);
+      --bg-surface-strong: rgba(13, 19, 52, 0.94);
+      --bg-input: rgba(6, 10, 29, 0.88);
+      --text-primary: #f4f7ff;
+      --text-secondary: #b4c6fc;
+      --text-muted: #8293c9;
+      --accent-1: #00f5ff;
+      --accent-2: #9b5de5;
+      --accent-3: #ff2a9d;
+      --accent-text: #040614;
+      --border-color: rgba(0, 245, 255, 0.34);
+      --border-width: 1.5px;
+      --radius-card: 22px;
+      --radius-btn: 14px;
+      --radius-input: 12px;
+      --shadow-card: 0 14px 40px rgba(0, 0, 0, 0.5), 0 0 28px rgba(155, 93, 229, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --shadow-btn: 0 0 22px rgba(0, 245, 255, 0.35), 0 6px 18px rgba(155, 93, 229, 0.35);
+      --font-display: 'Orbitron', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --header-bg: rgba(5, 8, 25, 0.78);
+      --footer-bg: rgba(4, 6, 20, 0.88);
+      --badge-bg: rgba(155, 93, 229, 0.22);
+      --badge-text: #e9d5ff;
+      --backdrop-blur: blur(16px);
+    }
+
+    /* ---------------- THEME 2: MANGA UI ---------------- */
+    [data-theme="manga"] {
+      --bg-base: #fffdf4;
+      --bg-surface: #ffffff;
+      --bg-surface-strong: #fff9db;
+      --bg-input: #ffffff;
+      --text-primary: #111111;
+      --text-secondary: #2b2b2b;
+      --text-muted: #525252;
+      --accent-1: #ff2e63;
+      --accent-2: #ffd93d;
+      --accent-3: #00b4d8;
+      --accent-text: #111111;
+      --border-color: #111111;
+      --border-width: 3px;
+      --radius-card: 10px;
+      --radius-btn: 8px;
+      --radius-input: 8px;
+      --shadow-card: 6px 6px 0px #111111;
+      --shadow-btn: 4px 4px 0px #111111;
+      --font-display: 'Bangers', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --header-bg: #ffd93d;
+      --footer-bg: #111111;
+      --badge-bg: #ffd93d;
+      --badge-text: #111111;
+      --backdrop-blur: none;
+      --ok-bg: #d1fae5;
+      --ok-border: #059669;
+      --ok-text: #065f46;
+      --warn-bg: #fef3c7;
+      --warn-border: #d97706;
+      --warn-text: #92400e;
+      --err-bg: #fee2e2;
+      --err-border: #dc2626;
+      --err-text: #991b1b;
+    }
+
+    /* ---------------- THEME 3: PIXEL ART ---------------- */
+    [data-theme="pixel"] {
+      --bg-base: #1a1c2c;
+      --bg-surface: #252944;
+      --bg-surface-strong: #1e2138;
+      --bg-input: #141727;
+      --text-primary: #f4f4f4;
+      --text-secondary: #94b0c2;
+      --text-muted: #738a9e;
+      --accent-1: #38b764;
+      --accent-2: #ffcd75;
+      --accent-3: #ef7d57;
+      --accent-text: #1a1c2c;
+      --border-color: #f4f4f4;
+      --border-width: 3px;
+      --radius-card: 0px;
+      --radius-btn: 0px;
+      --radius-input: 0px;
+      --shadow-card: 6px 6px 0px #0d0e17;
+      --shadow-btn: 4px 4px 0px #0d0e17;
+      --font-display: 'Press Start 2P', 'JetBrains Mono', monospace;
+      --font-body: 'JetBrains Mono', 'VT323', monospace;
+      --header-bg: #29366f;
+      --footer-bg: #141727;
+      --badge-bg: #3b5dc9;
+      --badge-text: #ffcd75;
+      --backdrop-blur: none;
+      --ok-bg: rgba(56, 183, 100, 0.22);
+      --ok-border: #38b764;
+      --ok-text: #a7f070;
+      --warn-bg: rgba(255, 205, 117, 0.2);
+      --warn-border: #ffcd75;
+      --warn-text: #ffcd75;
+      --err-bg: rgba(177, 62, 83, 0.25);
+      --err-border: #ef7d57;
+      --err-text: #ff9c82;
+    }
+
+    /* ---------------- THEME 4: LIQUID GLASS ---------------- */
+    [data-theme="glass"] {
+      --bg-base: #1b2845;
+      --bg-surface: rgba(255, 255, 255, 0.14);
+      --bg-surface-strong: rgba(22, 34, 62, 0.72);
+      --bg-input: rgba(255, 255, 255, 0.14);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(240, 249, 255, 0.88);
+      --text-muted: rgba(224, 242, 254, 0.68);
+      --accent-1: #67e8f9;
+      --accent-2: #c4b5fd;
+      --accent-3: #f9a8d4;
+      --accent-text: #0f172a;
+      --border-color: rgba(255, 255, 255, 0.36);
+      --border-width: 1px;
+      --radius-card: 28px;
+      --radius-btn: 9999px;
+      --radius-input: 18px;
+      --shadow-card: 0 20px 50px rgba(15, 23, 42, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.55), inset 0 -1px 1px rgba(255, 255, 255, 0.12);
+      --shadow-btn: 0 10px 26px rgba(103, 232, 249, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      --header-bg: rgba(255, 255, 255, 0.14);
+      --footer-bg: rgba(15, 23, 42, 0.28);
+      --badge-bg: rgba(255, 255, 255, 0.22);
+      --badge-text: #ffffff;
+      --backdrop-blur: blur(22px) saturate(165%);
+      --ok-bg: rgba(16, 185, 129, 0.26);
+      --ok-border: rgba(110, 231, 183, 0.75);
+      --ok-text: #d1fae5;
+      --warn-bg: rgba(245, 158, 11, 0.26);
+      --warn-border: rgba(252, 211, 77, 0.75);
+      --warn-text: #fef3c7;
+      --err-bg: rgba(239, 68, 68, 0.26);
+      --err-border: rgba(252, 165, 165, 0.75);
+      --err-text: #fee2e2;
+    }
+
+    /* ---------------- THEME 5: PROFESSIONAL STANDARD ---------------- */
+    [data-theme="pro"] {
+      --bg-base: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-surface-strong: #ffffff;
+      --bg-input: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-1: #2563eb;
+      --accent-2: #0ea5e9;
+      --accent-3: #1d4ed8;
+      --accent-text: #ffffff;
+      --border-color: #cbd5e1;
+      --border-width: 1px;
+      --radius-card: 18px;
+      --radius-btn: 12px;
+      --radius-input: 12px;
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-btn: 0 4px 12px rgba(37, 99, 235, 0.25);
+      --font-display: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --header-bg: rgba(255, 255, 255, 0.9);
+      --footer-bg: #e2e8f0;
+      --badge-bg: #dbeafe;
+      --badge-text: #1d4ed8;
+      --backdrop-blur: blur(12px);
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+    }
+
+    /* =====================================================================
+       BASE RESET & GLOBAL TYPOGRAPHY
+    ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      overflow-x: clip;
+      transition: background-color 0.4s ease, color 0.3s ease;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: 0.02em;
+    }
+
+    [data-theme="manga"] .font-display {
+      letter-spacing: 0.06em;
+    }
+
+    [data-theme="pixel"] .font-display {
+      letter-spacing: 0.03em;
+      line-height: 1.45;
+    }
+
+    .font-mono-code {
+      font-family: var(--font-mono);
+    }
+
+    /* =====================================================================
+       AMBIENT THEME BACKGROUNDS (BEHIND ALL MAIN APP PAGES)
+    ===================================================================== */
+    #theme-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #ambient-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Theme-specific atmospheric overlays */
+    .bg-overlay-galaxy {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 15% 20%, rgba(59, 130, 246, 0.24), transparent 65%),
+        radial-gradient(ellipse 65% 55% at 85% 25%, rgba(168, 85, 247, 0.26), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 60% 85%, rgba(255, 42, 157, 0.2), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 25% 80%, rgba(0, 245, 255, 0.14), transparent 65%);
+      animation: nebulaDrift 18s ease-in-out infinite alternate;
+    }
+    [data-theme="galaxy"] .bg-overlay-galaxy { display: block; }
+
+    .bg-grid-galaxy {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 245, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 255, 0.04) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at 50% 40%, rgba(0,0,0,0.8), transparent 85%);
+    }
+    [data-theme="galaxy"] .bg-grid-galaxy { display: block; }
+
+    @keyframes nebulaDrift {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.06) translate3d(-12px, 14px, 0); }
+    }
+
+    /* Manga halftone comic background & animated decorative mascots/pop-art */
+    .bg-overlay-manga {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background-color: #fffdf4;
+      background-image:
+        radial-gradient(rgba(17, 17, 17, 0.085) 1.5px, transparent 1.5px),
+        linear-gradient(125deg, rgba(255, 217, 61, 0.2) 0%, transparent 45%, rgba(0, 180, 216, 0.15) 100%);
+      background-size: 16px 16px, 100% 100%;
+    }
+    [data-theme="manga"] .bg-overlay-manga { display: block; }
+
+    .manga-deco {
+      display: none;
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+    }
+    [data-theme="manga"] .manga-deco { display: block; }
+
+    /* Pixel grid overlay */
+    .bg-overlay-pixel {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background-color: #1a1c2c;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 2px, transparent 2px);
+      background-size: 32px 32px;
+    }
+    [data-theme="pixel"] .bg-overlay-pixel { display: block; }
+
+    /* Liquid Glass floating aurora orbs */
+    .bg-overlay-glass {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 40%, #4c1d95 75%, #0e7490 100%);
+      overflow: hidden;
+    }
+    [data-theme="glass"] .bg-overlay-glass { display: block; }
+
+    .glass-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(65px);
+      opacity: 0.7;
+      animation: orbFloat 16s ease-in-out infinite alternate;
+    }
+    .glass-orb-1 { width: 42vw; height: 42vw; max-width: 480px; max-height: 480px; background: #22d3ee; top: -10%; left: -8%; }
+    .glass-orb-2 { width: 46vw; height: 46vw; max-width: 520px; max-height: 520px; background: #a855f7; bottom: -12%; right: -10%; animation-duration: 21s; animation-delay: -5s; }
+    .glass-orb-3 { width: 32vw; height: 32vw; max-width: 360px; max-height: 360px; background: #f472b6; top: 38%; left: 32%; animation-duration: 19s; animation-delay: -9s; opacity: 0.52; }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(36px, -28px) scale(1.08); }
+      100% { transform: translate(-24px, 32px) scale(0.95); }
+    }
+
+    /* Professional subtle blue-white grid */
+    .bg-overlay-pro {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background-color: #f1f5f9;
+      background-image:
+        radial-gradient(circle at 85% 10%, rgba(37, 99, 235, 0.08), transparent 40%),
+        radial-gradient(circle at 10% 85%, rgba(14, 165, 233, 0.08), transparent 40%),
+        radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+    [data-theme="pro"] .bg-overlay-pro { display: block; }
+
+    /* =====================================================================
+       UI PRIMITIVES (CARDS, BUTTONS, INPUTS, HEADER, FOOTER)
+    ===================================================================== */
+    .sg-header {
+      background: var(--header-bg);
+      backdrop-filter: var(--backdrop-blur);
+      -webkit-backdrop-filter: var(--backdrop-blur);
+      border-bottom: var(--border-width) solid var(--border-color);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .sg-card {
+      position: relative;
+      background: var(--bg-surface);
+      backdrop-filter: var(--backdrop-blur);
+      -webkit-backdrop-filter: var(--backdrop-blur);
+      border: var(--border-width) solid var(--border-color);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background 0.3s ease;
+      overflow: hidden;
+    }
+
+    /* Liquid Glass specular reflection sweep */
+    [data-theme="glass"] .sg-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.03) 35%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Manga panel accent stripe */
+    [data-theme="manga"] .sg-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0px #111111;
+    }
+
+    [data-theme="pixel"] .sg-card {
+      image-rendering: pixelated;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .sg-btn-primary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0.72rem 1.4rem;
+      font-weight: 700;
+      border-radius: var(--radius-btn);
+      border: var(--border-width) solid var(--border-color);
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: var(--accent-text);
+      box-shadow: var(--shadow-btn);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    [data-theme="manga"] .sg-btn-primary {
+      background: #ff2e63;
+      color: #ffffff;
+      border: 3px solid #111111;
+    }
+    [data-theme="pixel"] .sg-btn-primary {
+      background: #38b764;
+      color: #1a1c2c;
+      border: 3px solid #f4f4f4;
+    }
+    [data-theme="pro"] .sg-btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    [data-theme="glass"] .sg-btn-primary {
+      background: linear-gradient(135deg, rgba(103,232,249,0.92), rgba(196,181,253,0.92));
+      color: #0f172a;
+      border: 1px solid rgba(255,255,255,0.75);
+    }
+
+    .sg-btn-primary:hover {
+      filter: brightness(1.07);
+      transform: translateY(-2px);
+    }
+    .sg-btn-primary:active {
+      transform: translateY(1px) scale(0.985);
+    }
+    [data-theme="manga"] .sg-btn-primary:active,
+    [data-theme="pixel"] .sg-btn-primary:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #111111;
+    }
+
+    .sg-btn-secondary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.65rem 1.15rem;
+      font-weight: 600;
+      border-radius: var(--radius-btn);
+      border: var(--border-width) solid var(--border-color);
+      background: var(--bg-surface-strong);
+      color: var(--text-primary);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    [data-theme="manga"] .sg-btn-secondary {
+      background: #ffd93d;
+      color: #111111;
+      box-shadow: 3px 3px 0px #111111;
+    }
+    [data-theme="pixel"] .sg-btn-secondary {
+      background: #29366f;
+      color: #f4f4f4;
+      box-shadow: 4px 4px 0px #0d0e17;
+    }
+    .sg-btn-secondary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .sg-btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .sg-input {
+      width: 100%;
+      padding: 0.78rem 0.95rem;
+      border-radius: var(--radius-input);
+      border: var(--border-width) solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .sg-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
+    .sg-input:focus {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 3px rgba(0, 245, 255, 0.2);
+    }
+    [data-theme="manga"] .sg-input:focus {
+      border-color: #ff2e63;
+      box-shadow: 4px 4px 0px #111111;
+    }
+    [data-theme="pro"] .sg-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    .sg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.72rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--border-color);
+    }
+    [data-theme="pixel"] .sg-badge { border-radius: 0; border-width: 2px; }
+    [data-theme="manga"] .sg-badge { border: 2px solid #111; box-shadow: 2px 2px 0 #111; }
+
+    .sg-footer {
+      background: var(--footer-bg);
+      border-top: var(--border-width) solid var(--border-color);
+      backdrop-filter: var(--backdrop-blur);
+    }
+    [data-theme="manga"] .sg-footer {
+      color: #ffffff;
+    }
+    [data-theme="manga"] .sg-footer .text-muted-theme {
+      color: #ffd93d;
+    }
+
+    .text-secondary-theme { color: var(--text-secondary); }
+    .text-muted-theme { color: var(--text-muted); }
+
+    /* Gradient brand title */
+    .brand-gradient-text {
+      background: linear-gradient(110deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
+      background-size: 260% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientFlow 6s linear infinite;
+    }
+    [data-theme="manga"] .brand-gradient-text {
+      background: none;
+      color: #ff2e63;
+      -webkit-text-stroke: 1.5px #111111;
+      text-shadow: 3px 3px 0px #ffd93d;
+      animation: none;
+    }
+    [data-theme="pixel"] .brand-gradient-text {
+      background: none;
+      color: #ffcd75;
+      text-shadow: 3px 3px 0px #b13e53;
+      animation: none;
+    }
+    [data-theme="pro"] .brand-gradient-text {
+      background: linear-gradient(110deg, #1d4ed8, #0284c7, #2563eb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 260% 50%; }
+    }
+
+    /* Ripple wave effect */
+    .ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+      animation: rippleExpand 0.6s ease-out forwards;
+    }
+    @keyframes rippleExpand {
+      to {
+        transform: scale(3.8);
+        opacity: 0;
+      }
+    }
+
+    /* Page transition animations */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .page-view.active {
+      display: block;
+      animation: pageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Scroll reveal animation */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       INTRO / GALAXY BLOCK UNIVERSE OVERLAY
+    ===================================================================== */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at 50% 45%, #161442 0%, #070821 48%, #02030c 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+    #intro-screen.hidden-intro {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #intro-canvas-container {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #intro-canvas-container canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    /* Hologram scanline shimmer across intro */
+    .intro-holo-grid {
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, rgba(0, 245, 255, 0.03) 0px, rgba(0, 245, 255, 0.03) 1px, transparent 1px, transparent 4px),
+        radial-gradient(circle at 50% 50%, transparent 45%, rgba(2, 3, 12, 0.72) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Expanding CSS portal pulse when entering app */
+    #intro-shockwave {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      border: 4px solid #00f5ff;
+      box-shadow: 0 0 60px #00f5ff, inset 0 0 50px #ff2a9d;
+      pointer-events: none;
+      z-index: 120;
+      opacity: 0;
+    }
+    #intro-shockwave.boom {
+      animation: shockwaveExpand 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shockwaveExpand {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.3); }
+      70% { opacity: 0.9; }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(45); }
+    }
+
+    /* Intro brief unobtrusive loader */
+    #intro-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      background: rgba(3, 5, 18, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #intro-loader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cube-spinner {
+      width: 44px;
+      height: 44px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spinCube 1.6s infinite linear;
+    }
+    .cube-spinner span {
+      position: absolute;
+      inset: 0;
+      border: 2px solid #00f5ff;
+      background: linear-gradient(135deg, rgba(0,245,255,0.28), rgba(255,42,157,0.25));
+      box-shadow: 0 0 18px rgba(0,245,255,0.5);
+    }
+    .cube-spinner span:nth-child(2) { transform: rotate(45deg); border-color: #ff2a9d; }
+    @keyframes spinCube {
+      0% { transform: rotate(0deg) scale(0.95); }
+      50% { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(0.95); }
+    }
+
+    /* Neon hologram CTA button in Intro */
+    #btn-enter-app {
+      position: relative;
+      padding: 0.95rem 2rem;
+      border-radius: 9999px;
+      border: 2px solid rgba(0, 245, 255, 0.85);
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.22), rgba(168, 85, 247, 0.35), rgba(255, 42, 157, 0.28));
+      color: #ffffff;
+      font-family: 'Orbitron', system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      font-size: 0.92rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 28px rgba(0, 245, 255, 0.45), 0 0 54px rgba(168, 85, 247, 0.3), inset 0 0 18px rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.25s ease;
+      animation: btnGlowPulse 2.6s ease-in-out infinite;
+    }
+    #btn-enter-app:hover {
+      transform: scale(1.05) translateY(-2px);
+      box-shadow: 0 0 38px rgba(0, 245, 255, 0.72), 0 0 70px rgba(255, 42, 157, 0.5);
+    }
+    @keyframes btnGlowPulse {
+      0%, 100% { box-shadow: 0 0 22px rgba(0,245,255,0.42), 0 0 42px rgba(168,85,247,0.28); }
+      50% { box-shadow: 0 0 34px rgba(0,245,255,0.75), 0 0 60px rgba(255,42,157,0.45); }
+    }
+
+    /* =====================================================================
+       FLOATING WHATSAPP ADMIN BUTTON (FAB)
+    ===================================================================== */
+    #wa-fab-wrap {
+      position: fixed;
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: max(1.1rem, env(safe-area-inset-bottom));
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    #wa-fab-tooltip {
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.36rem 0.7rem;
+      border-radius: 10px;
+      white-space: nowrap;
+      border: 1px solid rgba(37, 211, 102, 0.5);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translateX(8px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #wa-fab-wrap:hover #wa-fab-tooltip,
+    #wa-fab-wrap:focus-within #wa-fab-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    #wa-fab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 54px;
+      min-width: 54px;
+      padding: 0 15px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45), 0 0 0 0 rgba(37, 211, 102, 0.6);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: waPulse 2.8s infinite;
+      overflow: hidden;
+    }
+    #wa-fab .wa-label {
+      max-width: 0;
+      opacity: 0;
+      margin-left: 0;
+      white-space: nowrap;
+      transition: max-width 0.35s ease, opacity 0.25s ease, margin-left 0.3s ease;
+    }
+    #wa-fab:hover .wa-label,
+    #wa-fab:focus-visible .wa-label,
+    #wa-fab.expanded .wa-label {
+      max-width: 120px;
+      opacity: 1;
+      margin-left: 0.5rem;
+    }
+    #wa-fab:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.62);
+    }
+    [data-theme="pixel"] #wa-fab {
+      border-radius: 0;
+      border: 3px solid #f4f4f4;
+      box-shadow: 4px 4px 0 #0d0e17;
+    }
+    [data-theme="manga"] #wa-fab {
+      border: 3px solid #111111;
+      box-shadow: 4px 4px 0 #111111;
+    }
+
+    @keyframes waPulse {
+      0% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42), 0 0 0 0 rgba(37, 211, 102, 0.58); }
+      70% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42), 0 0 0 14px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42), 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* =====================================================================
+       TOAST & MODAL ANIMATIONS
+    ===================================================================== */
+    #toast-container {
+      position: fixed;
+      top: max(1rem, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      width: min(92vw, 400px);
+      pointer-events: none;
+    }
+    .sg-toast {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.78rem 1rem;
+      border-radius: 14px;
+      border: var(--border-width) solid var(--border-color);
+      background: var(--bg-surface-strong);
+      color: var(--text-primary);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(14px);
+      font-size: 0.87rem;
+      font-weight: 600;
+      pointer-events: auto;
+      animation: toastIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .sg-toast.out {
+      animation: toastOut 0.25s ease forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-16px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-12px) scale(0.96); }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(2, 6, 23, 0.68);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      width: min(100%, 540px);
+      max-height: 88dvh;
+      overflow-y: auto;
+      transform: scale(0.93) translateY(14px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Diagnostic status blocks */
+    .status-ok { background: var(--ok-bg); border: var(--border-width) solid var(--ok-border); color: var(--ok-text); }
+    .status-warn { background: var(--warn-bg); border: var(--border-width) solid var(--warn-border); color: var(--warn-text); }
+    .status-err { background: var(--err-bg); border: var(--border-width) solid var(--err-border); color: var(--err-text); }
+
+    /* Custom color input aesthetics */
+    input[type="color"].sg-color-picker {
+      -webkit-appearance: none;
+      appearance: none;
+      border: var(--border-width) solid var(--border-color);
+      border-radius: 10px;
+      width: 48px;
+      height: 44px;
+      padding: 2px;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="color"].sg-color-picker::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type="color"].sg-color-picker::-webkit-color-swatch { border: none; border-radius: 7px; }
+
+    /* Animated Manga SVG decorative floats */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+    .animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+
+    /* Accessibility reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Crisp QR canvas container */
+    #qr-preview-canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      image-rendering: pixelated;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================
+       AMBIENT THEME BACKGROUND LAYER (CHANGES WITH ALL 5 THEMES)
+  =================================================================== -->
+  <div id="theme-bg-layer" aria-hidden="true">
+    <div class="bg-overlay-galaxy"></div>
+    <div class="bg-grid-galaxy"></div>
+    <div class="bg-overlay-manga"></div>
+    <div class="bg-overlay-pixel"></div>
+    <div class="bg-overlay-glass">
+      <div class="glass-orb glass-orb-1"></div>
+      <div class="glass-orb glass-orb-2"></div>
+      <div class="glass-orb glass-orb-3"></div>
+    </div>
+    <div class="bg-overlay-pro"></div>
+    <canvas id="ambient-canvas"></canvas>
+  </div>
+
+  <!-- Manga UI decorative floating pop-art character / comic bursts -->
+  <div class="manga-deco top-24 left-3 md:left-6 animate-float-slow opacity-90" aria-hidden="true">
+    <svg width="70" height="70" viewBox="0 0 100 100">
+      <polygon points="50,4 61,32 92,24 72,49 95,74 63,69 52,96 39,69 8,75 28,50 6,25 38,31" fill="#ffd93d" stroke="#111" stroke-width="5"/>
+      <text x="50" y="57" text-anchor="middle" font-family="Bangers, sans-serif" font-size="22" fill="#111">ZAP!</text>
+    </svg>
+  </div>
+  <div class="manga-deco bottom-28 left-4 hidden sm:block animate-float-slow opacity-95" style="animation-delay: -2.2s;" aria-hidden="true">
+    <svg width="68" height="68" viewBox="0 0 100 100">
+      <!-- Cute stylized geometric manga robot buddy -->
+      <rect x="20" y="24" width="60" height="52" rx="12" fill="#00b4d8" stroke="#111" stroke-width="5"/>
+      <line x1="50" y1="24" x2="50" y2="10" stroke="#111" stroke-width="5"/>
+      <circle cx="50" cy="10" r="6" fill="#ff2e63" stroke="#111" stroke-width="4"/>
+      <circle cx="38" cy="48" r="7" fill="#fff" stroke="#111" stroke-width="4"/>
+      <circle cx="62" cy="48" r="7" fill="#fff" stroke="#111" stroke-width="4"/>
+      <circle cx="39" cy="48" r="2.5" fill="#111"/>
+      <circle cx="63" cy="48" r="2.5" fill="#111"/>
+      <path d="M38 64 Q50 72 62 64" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Shockwave portal transition effect -->
+  <div id="intro-shockwave" aria-hidden="true"></div>
+
+  <!-- ===================================================================
+       1. HALAMAN INTRO / OPENING — GALAXY BLOCK UNIVERSE
+  =================================================================== -->
+  <section id="intro-screen" aria-label="Pembukaan SkyGen-z07 Galaxy Block Universe">
+    <!-- Loading singkat yang tidak mengganggu -->
+    <div id="intro-loader">
+      <div class="cube-spinner" aria-hidden="true">
+        <span></span><span></span>
+      </div>
+      <div class="text-center px-4">
+        <p class="font-display text-sm tracking-[0.22em] text-cyan-300 font-bold">SKYGEN-Z07</p>
+        <p class="text-xs text-slate-300 mt-1">Membuka portal galaksi...</p>
+      </div>
+    </div>
+
+    <!-- 3D Three.js / Canvas 2D Fallback Container -->
+    <div id="intro-canvas-container"></div>
+    <div class="intro-holo-grid"></div>
+
+    <!-- Subtle top badge -->
+    <div class="absolute top-6 inset-x-0 z-10 flex justify-center px-4 pointer-events-none">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-400/40 bg-slate-950/50 backdrop-blur-md">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+        <span class="text-[11px] sm:text-xs font-semibold tracking-[0.18em] text-cyan-200 uppercase">Galaxy Block Universe</span>
+      </div>
+    </div>
+
+    <!-- Intro Copy & CTA Button -->
+    <div class="relative z-10 w-full max-w-2xl mx-auto px-5 pb-10 sm:pb-14 text-center flex flex-col items-center">
+      <div class="mb-5 px-5 py-4 rounded-2xl bg-slate-950/35 backdrop-blur-sm border border-white/10 shadow-2xl">
+        <h1 class="font-display text-3xl sm:text-5xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-pink-400 drop-shadow-[0_0_24px_rgba(0,245,255,0.45)]">
+          SKYGEN-Z07
+        </h1>
+        <p class="mt-2 text-sm sm:text-base font-bold tracking-[0.16em] text-cyan-200 uppercase">
+          Advanced Creative Tools
+        </p>
+        <p class="mt-1.5 text-xs sm:text-sm text-purple-200/90">
+          Welcome to Your Universe.
+        </p>
+      </div>
+
+      <button id="btn-enter-app" type="button" class="ripple-btn">
+        [ MASUK KE APLIKASI ]
+      </button>
+
+      <p class="mt-3 text-[11px] text-slate-300/75">
+        Geser layar untuk memutar sudut pandang galaksi 3D
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       MAIN APP SHELL (HEADER + PAGES + FOOTER)
+  =================================================================== -->
+  <div id="app-shell" class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- STICKY TOP HEADER -->
+    <header class="sg-header sticky top-0 z-30">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <!-- Brand Logo -->
+        <button id="nav-brand-btn" type="button" class="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
+               style="background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3)); box-shadow: 0 0 16px rgba(0,245,255,0.28);">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#050614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L20 6.5V17.5L12 22L4 17.5V6.5L12 2Z" fill="rgba(255,255,255,0.85)" />
+              <path d="M12 22V12M20 6.5L12 12L4 6.5" stroke="#0f172a" stroke-width="2" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display font-black text-base sm:text-lg tracking-wide block brand-gradient-text">SKYGEN-Z07</span>
+            <span class="text-[10px] sm:text-[11px] text-muted-theme font-semibold tracking-wider block">Create • Generate • Validate</span>
+          </div>
+        </button>
+
+        <!-- Header Right Actions -->
+        <div class="flex items-center gap-2">
+          <!-- Sound Toggle -->
+          <button id="btn-sound-toggle" type="button" title="Suara Efek UI" aria-label="Toggle suara efek"
+                  class="sg-btn-secondary !min-h-[40px] !px-2.5 !py-2 text-xs">
+            <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="icon-sound-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <!-- Theme Switcher Button -->
+          <button id="btn-open-theme" type="button" class="sg-btn-secondary ripple-btn !min-h-[40px] !px-3 !py-2 text-xs sm:text-sm">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+            </svg>
+            <span id="current-theme-label" class="hidden sm:inline">Tema</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-28">
+
+      <!-- ===============================================================
+           2. HALAMAN UTAMA / DASHBOARD
+      =============================================================== -->
+      <section id="page-dashboard" class="page-view active" aria-label="Dashboard Utama">
+        <!-- Hero Title Block -->
+        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+          <div class="inline-flex mb-4">
+            <span class="sg-badge">
+              <span class="w-2 h-2 rounded-full" style="background: var(--accent-1);"></span>
+              Create • Generate • Validate
+            </span>
+          </div>
+          <h1 class="font-display text-3xl sm:text-5xl font-black tracking-tight brand-gradient-text leading-tight">
+            SKYGEN-Z07
+          </h1>
+          <p class="mt-3 text-base sm:text-xl font-semibold text-secondary-theme">
+            Your Personal Digital Tools.
+          </p>
+          <div class="mt-4 flex flex-wrap justify-center gap-2">
+            <span class="sg-badge text-[11px]">⚡ Offline-Ready</span>
+            <span class="sg-badge text-[11px]">📱 Android & PWA</span>
+            <span class="sg-badge text-[11px]">🎨 5 Tema UI</span>
+          </div>
+        </div>
+
+        <!-- Two Primary Feature Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7 mb-10 sm:mb-14">
+
+          <!-- FITUR 01: WHATSAPP DIAGNOSTIC -->
+          <article id="card-goto-wa" role="button" tabindex="0"
+                   class="sg-card tilt-card ripple-btn p-6 sm:p-7 cursor-pointer group flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-5">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"
+                     style="background: linear-gradient(135deg, #25d366, #128c7e); box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);">
+                  <!-- WhatsApp Chat Bubble SVG Icon -->
+                  <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.14h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.22 8.22 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.82c0 4.55-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.22-.08-.39-.13-.56.12-.16.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.38-1.73-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.4-.41-.56-.42h-.47c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.13.16 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.22-.16-.47-.29z"/>
+                  </svg>
+                </div>
+                <span class="sg-badge">FITUR 01</span>
+              </div>
+
+              <h2 class="font-display text-xl sm:text-2xl font-extrabold mb-2">
+                WHATSAPP DIAGNOSTIC
+              </h2>
+              <p class="text-sm sm:text-base text-secondary-theme leading-relaxed">
+                Alat pemeriksaan format nomor WhatsApp, validasi tautan wa.me, dan pembuatan tautan komunikasi.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-current/10 flex items-center justify-between font-bold text-sm" style="color: var(--accent-1);">
+              <span data-theme-fix="wa-link-label">Buka WhatsApp Diagnostic</span>
+              <svg class="w-5 h-5 transition-transform group-hover:translate-x-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+          </article>
+
+          <!-- FITUR 02: QR GENERATOR -->
+          <article id="card-goto-qr" role="button" tabindex="0"
+                   class="sg-card tilt-card ripple-btn p-6 sm:p-7 cursor-pointer group flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-5">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"
+                     style="background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);">
+                  <!-- QR Code SVG Icon -->
+                  <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="6" y="6" width="1" height="1" fill="currentColor"></rect>
+                    <rect x="17" y="6" width="1" height="1" fill="currentColor"></rect>
+                    <rect x="6" y="17" width="1" height="1" fill="currentColor"></rect>
+                    <path d="M14 14h3v3h-3z"></path>
+                    <path d="M21 14v.01"></path>
+                    <path d="M21 21h-3"></path>
+                    <path d="M14 21v-.01"></path>
+                    <path d="M18 18h3"></path>
+                  </svg>
+                </div>
+                <span class="sg-badge">FITUR 02</span>
+              </div>
+
+              <h2 class="font-display text-xl sm:text-2xl font-extrabold mb-2">
+                QR GENERATOR
+              </h2>
+              <p class="text-sm sm:text-base text-secondary-theme leading-relaxed">
+                Buat kode QR dari teks, URL, dan informasi lainnya dengan warna yang bisa disesuaikan.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-current/10 flex items-center justify-between font-bold text-sm" style="color: var(--accent-2);">
+              <span data-theme-fix="qr-link-label">Buka QR Generator</span>
+              <svg class="w-5 h-5 transition-transform group-hover:translate-x-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4. INFORMASI FITUR & ABOUT SKYGEN-Z07 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-6 reveal-on-scroll">
+          <div class="sg-card p-5">
+            <h3 class="font-display text-sm font-extrabold tracking-wide mb-1.5 flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              WHATSAPP DIAGNOSTIC
+            </h3>
+            <p class="text-sm text-secondary-theme leading-relaxed">
+              "Validasi format nomor dan buat tautan WhatsApp dengan mudah dan aman."
+            </p>
+          </div>
+          <div class="sg-card p-5">
+            <h3 class="font-display text-sm font-extrabold tracking-wide mb-1.5 flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full" style="background: var(--accent-1);"></span>
+              QR GENERATOR
+            </h3>
+            <p class="text-sm text-secondary-theme leading-relaxed">
+              "Buat QR Code secara instan dari teks maupun tautan dengan warna sesuai keinginan."
+            </p>
+          </div>
+        </div>
+
+        <div class="sg-card p-6 sm:p-7 reveal-on-scroll">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="max-w-2xl">
+              <h3 class="font-display text-base sm:text-lg font-extrabold mb-2">
+                ABOUT SKYGEN-Z07
+              </h3>
+              <p class="text-sm sm:text-[15px] text-secondary-theme leading-relaxed">
+                "SkyGen-z07 adalah platform digital tools yang dirancang untuk membantu pengguna membuat QR Code dan memvalidasi format tautan WhatsApp dengan tampilan modern dan mudah digunakan."
+              </p>
+            </div>
+            <div class="flex sm:flex-col gap-2 shrink-0">
+              <button id="btn-replay-intro" type="button" class="sg-btn-secondary ripple-btn text-xs !px-3.5">
+                🚀 Putar Intro
+              </button>
+              <button id="btn-open-pwa" type="button" class="sg-btn-secondary ripple-btn text-xs !px-3.5">
+                📲 Install PWA
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           FITUR 01 — WHATSAPP DIAGNOSTIC PAGE
+      =============================================================== -->
+      <section id="page-whatsapp" class="page-view" aria-label="Halaman WhatsApp Diagnostic">
+        <!-- Back Button & Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <button type="button" data-nav="dashboard" class="sg-btn-secondary ripple-btn text-sm">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Kembali
+          </button>
+          <span class="sg-badge">FITUR 01 • VALIDATOR AMAN</span>
+        </div>
+
+        <div class="sg-card p-5 sm:p-8 mb-6">
+          <div class="flex items-center gap-3.5 mb-4">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
+                 style="background: linear-gradient(135deg, #25d366, #128c7e);">
+              <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="font-display text-xl sm:text-2xl font-black">WhatsApp Diagnostic</h1>
+              <p class="text-xs sm:text-sm text-secondary-theme">Pemeriksaan format nomor, tautan wa.me, dan generator pesan otomatis.</p>
+            </div>
+          </div>
+
+          <!-- Official & Safe Diagnostic Notice -->
+          <div class="status-ok rounded-xl p-3.5 sm:p-4 mb-6 text-xs sm:text-sm flex items-start gap-2.5">
+            <svg class="w-5 h-5 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+            <div>
+              <strong class="block mb-0.5">Mode Diagnostik Resmi &amp; Aman (100% Lokal)</strong>
+              Fitur ini hanya memvalidasi format nomor dan tautan secara offline di perangkat Anda. Aplikasi tidak melakukan penyadapan, pengecekan identitas pemilik, pengambilan OTP, spam, maupun mengklaim status aktif akun WhatsApp.
+            </div>
+          </div>
+
+          <!-- Input Form -->
+          <form id="wa-diagnostic-form" class="space-y-5" novalidate>
+            <!-- Nomor WhatsApp -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <label for="wa-phone-input" class="text-sm font-bold">
+                  Nomor WhatsApp (Kode Negara) <span class="text-rose-500">*</span>
+                </label>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-cc="+62" class="cc-chip sg-badge cursor-pointer hover:opacity-80">+62 ID</button>
+                  <button type="button" data-cc="+60" class="cc-chip sg-badge cursor-pointer hover:opacity-80">+60 MY</button>
+                  <button type="button" data-cc="+65" class="cc-chip sg-badge cursor-pointer hover:opacity-80">+65 SG</button>
+                  <button type="button" data-cc="+1" class="cc-chip sg-badge cursor-pointer hover:opacity-80">+1 US</button>
+                </div>
+              </div>
+              <input id="wa-phone-input" type="tel" inputmode="tel" autocomplete="off" class="sg-input font-mono-code"
+                     placeholder="Contoh: 081234567890 atau +6281234567890" />
+              <p class="mt-1 text-xs text-muted-theme">Spasi, tanda strip (-), titik, dan tanda kurung akan dibersihkan otomatis.</p>
+            </div>
+
+            <!-- Cek Format Tautan WA (Opsional) -->
+            <div>
+              <label for="wa-url-input" class="block text-sm font-bold mb-1.5">
+                Cek Format Tautan WA <span class="text-xs font-normal text-muted-theme">(Opsional)</span>
+              </label>
+              <input id="wa-url-input" type="url" autocomplete="off" class="sg-input font-mono-code"
+                     placeholder="Contoh: https://wa.me/6281234567890" />
+              <p class="mt-1 text-xs text-muted-theme">Memeriksa validitas URL wa.me dan mencocokkannya dengan nomor di atas.</p>
+            </div>
+
+            <!-- Pesan Pembuka (Opsional) -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="wa-msg-input" class="text-sm font-bold">
+                  Pesan Pembuka <span class="text-xs font-normal text-muted-theme">(Opsional)</span>
+                </label>
+                <span id="wa-msg-count" class="text-[11px] text-muted-theme font-mono-code">0 karakter</span>
+              </div>
+              <textarea id="wa-msg-input" rows="3" class="sg-input"
+                        placeholder="Halo, saya ingin menanyakan informasi..."></textarea>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <button id="btn-wa-analyze" type="submit" class="sg-btn-primary ripple-btn flex-1 text-sm sm:text-base">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                ANALISA &amp; BUAT TAUTAN
+              </button>
+              <button id="btn-wa-reset" type="button" class="sg-btn-secondary ripple-btn text-sm">
+                Reset Form
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- DIAGNOSTIC RESULTS PANEL -->
+        <div id="wa-result-container" class="hidden sg-card p-5 sm:p-7 space-y-5">
+          <!-- Overall Verdict Header -->
+          <div id="wa-verdict-box" class="rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span id="wa-verdict-icon" class="text-2xl leading-none mt-0.5"></span>
+              <div>
+                <p class="text-[11px] uppercase font-bold tracking-wider opacity-85">Status Diagnostik</p>
+                <h2 id="wa-verdict-title" class="font-display text-lg sm:text-xl font-black"></h2>
+                <p id="wa-verdict-desc" class="text-xs sm:text-sm mt-0.5 opacity-95"></p>
+              </div>
+            </div>
+            <span id="wa-country-badge" class="sg-badge self-start sm:self-center whitespace-nowrap"></span>
+          </div>
+
+          <!-- Detailed Breakdown Grid -->
+          <div id="wa-checks-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <!-- Generated Link Area -->
+          <div id="wa-output-block" class="hidden pt-4 border-t border-current/15 space-y-3">
+            <label for="wa-generated-link" class="block text-sm font-bold">
+              Tautan WhatsApp Otomatis
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="wa-generated-link" type="text" readonly class="sg-input font-mono-code text-xs sm:text-sm flex-1" />
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button id="btn-wa-copy" type="button" class="sg-btn-secondary ripple-btn flex-1 text-sm">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                SALIN TAUTAN
+              </button>
+              <a id="btn-wa-open" href="#" target="_blank" rel="noopener noreferrer"
+                 class="sg-btn-primary ripple-btn flex-1 text-sm no-underline">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                BUKA WHATSAPP
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           FITUR 02 — QR GENERATOR PAGE
+      =============================================================== -->
+      <section id="page-qr" class="page-view" aria-label="Halaman QR Generator">
+        <!-- Back Button & Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <button type="button" data-nav="dashboard" class="sg-btn-secondary ripple-btn text-sm">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Kembali
+          </button>
+          <span class="sg-badge">FITUR 02 • REAL QR ISO-18004</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Controls Column -->
+          <div class="lg:col-span-7 sg-card p-5 sm:p-7 space-y-5">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
+                   style="background: linear-gradient(135deg, var(--accent-1), var(--accent-2));">
+                <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <path d="M14 14h3v3h-3zM21 14v.01M21 21h-3M14 21v-.01M18 18h3"></path>
+                </svg>
+              </div>
+              <div>
+                <h1 class="font-display text-xl sm:text-2xl font-black">QR Generator</h1>
+                <p class="text-xs sm:text-sm text-secondary-theme">Buat kode QR nyata &amp; tajam yang bisa langsung dipindai kamera HP.</p>
+              </div>
+            </div>
+
+            <!-- Text or URL input -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <label for="qr-text-input" class="text-sm font-bold">
+                  Teks, URL, atau Kontak <span class="text-rose-500">*</span>
+                </label>
+                <span id="qr-byte-count" class="text-[11px] font-mono-code text-muted-theme">0 bytes</span>
+              </div>
+              <textarea id="qr-text-input" rows="3" class="sg-input font-mono-code text-sm"
+                        placeholder="https://skygen-z07.app atau teks biasa / nomor telepon...">https://skygen-z07.app</textarea>
+              <!-- Quick Sample Presets -->
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <button type="button" data-qr-preset="https://skygen-z07.app" class="qr-preset sg-badge cursor-pointer hover:opacity-80">URL Web</button>
+                <button type="button" data-qr-preset="Halo dari SkyGen-z07!" class="qr-preset sg-badge cursor-pointer hover:opacity-80">Teks</button>
+                <button type="button" data-qr-preset="https://wa.me/6283844801622" class="qr-preset sg-badge cursor-pointer hover:opacity-80">Tautan WA</button>
+                <button type="button" data-qr-preset="BEGIN:VCARD&#10;VERSION:3.0&#10;FN:Admin SkyGen-z07&#10;TEL:+6283844801622&#10;END:VCARD" class="qr-preset sg-badge cursor-pointer hover:opacity-80">Kontak vCard</button>
+              </div>
+            </div>
+
+            <!-- Color Pickers & Error Correction -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="qr-fg-color" class="block text-sm font-bold mb-1.5">Warna QR</label>
+                <div class="flex items-center gap-2.5">
+                  <input id="qr-fg-color" type="color" value="#0f172a" class="sg-color-picker shrink-0" />
+                  <input id="qr-fg-hex" type="text" value="#0f172a" maxlength="7" aria-label="Kode hex warna QR" class="sg-input font-mono-code text-sm uppercase" />
+                </div>
+                <div class="flex gap-1.5 mt-2">
+                  <button type="button" data-fg="#0f172a" class="w-6 h-6 rounded-full border border-white/50 bg-[#0f172a] cursor-pointer" title="Hitam Slate"></button>
+                  <button type="button" data-fg="#1d4ed8" class="w-6 h-6 rounded-full border border-white/50 bg-[#1d4ed8] cursor-pointer" title="Biru Royal"></button>
+                  <button type="button" data-fg="#6d28d9" class="w-6 h-6 rounded-full border border-white/50 bg-[#6d28d9] cursor-pointer" title="Ungu Neon"></button>
+                  <button type="button" data-fg="#be123c" class="w-6 h-6 rounded-full border border-white/50 bg-[#be123c] cursor-pointer" title="Merah Crimson"></button>
+                  <button type="button" data-fg="#065f46" class="w-6 h-6 rounded-full border border-white/50 bg-[#065f46] cursor-pointer" title="Hijau Zamrud"></button>
+                </div>
+              </div>
+
+              <div>
+                <label for="qr-bg-color" class="block text-sm font-bold mb-1.5">Background QR</label>
+                <div class="flex items-center gap-2.5">
+                  <input id="qr-bg-color" type="color" value="#ffffff" class="sg-color-picker shrink-0" />
+                  <input id="qr-bg-hex" type="text" value="#ffffff" maxlength="7" aria-label="Kode hex background QR" class="sg-input font-mono-code text-sm uppercase" />
+                </div>
+                <div class="flex gap-1.5 mt-2">
+                  <button type="button" data-bg="#ffffff" class="w-6 h-6 rounded-full border border-slate-400 bg-[#ffffff] cursor-pointer" title="Putih Bersih"></button>
+                  <button type="button" data-bg="#f8fafc" class="w-6 h-6 rounded-full border border-slate-400 bg-[#f8fafc] cursor-pointer" title="Abu Terang"></button>
+                  <button type="button" data-bg="#fef9c3" class="w-6 h-6 rounded-full border border-slate-400 bg-[#fef9c3] cursor-pointer" title="Kuning Lembut"></button>
+                  <button type="button" data-bg="#e0f2fe" class="w-6 h-6 rounded-full border border-slate-400 bg-[#e0f2fe] cursor-pointer" title="Biru Langit"></button>
+                  <button type="button" data-bg="#fce7f3" class="w-6 h-6 rounded-full border border-slate-400 bg-[#fce7f3] cursor-pointer" title="Pink Pastel"></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contrast Alert Banner -->
+            <div id="qr-contrast-banner" class="status-ok rounded-xl px-3.5 py-2.5 text-xs flex items-center justify-between gap-2">
+              <span id="qr-contrast-text">Kontras sangat baik — mudah dipindai kamera HP.</span>
+              <strong id="qr-contrast-ratio" class="font-mono-code shrink-0">17.8:1</strong>
+            </div>
+
+            <!-- Error Correction & Swap -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <label for="qr-ecc-select" class="text-xs font-bold text-secondary-theme">Koreksi Error:</label>
+                <select id="qr-ecc-select" class="sg-input !w-auto !py-1.5 !px-3 text-xs font-semibold">
+                  <option value="L">L (7% - Ringan)</option>
+                  <option value="M" selected>M (15% - Standar)</option>
+                  <option value="Q">Q (25% - Kuat)</option>
+                  <option value="H">H (30% - Maksimal)</option>
+                </select>
+              </div>
+              <button id="btn-qr-swap" type="button" class="sg-btn-secondary ripple-btn !min-h-[36px] !py-1.5 !px-3 text-xs">
+                ⇄ Tukar Warna
+              </button>
+            </div>
+
+            <!-- Main Action Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              <button id="btn-qr-generate" type="button" class="sg-btn-primary ripple-btn text-sm sm:col-span-3">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                GENERATE QR
+              </button>
+              <button id="btn-qr-download" type="button" class="sg-btn-secondary ripple-btn text-xs sm:text-sm sm:col-span-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                DOWNLOAD PNG
+              </button>
+              <button id="btn-qr-copy" type="button" class="sg-btn-secondary ripple-btn text-xs sm:text-sm">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                COPY TEKS
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Preview Column -->
+          <div class="lg:col-span-5 sg-card p-5 sm:p-6 flex flex-col items-center">
+            <div class="w-full flex items-center justify-between mb-4">
+              <h2 class="font-display text-sm sm:text-base font-extrabold">Preview QR Code</h2>
+              <span id="qr-engine-badge" class="sg-badge text-[10px]">Siap Pindai</span>
+            </div>
+
+            <!-- Large Scannable Preview Frame -->
+            <div class="w-full aspect-square max-w-[340px] rounded-2xl p-4 flex items-center justify-center border-2 border-dashed border-current/20 shadow-inner bg-white/95" id="qr-preview-frame">
+              <canvas id="qr-preview-canvas" width="512" height="512" aria-label="Pratinjau QR Code"></canvas>
+            </div>
+
+            <!-- QR Module Info Grid -->
+            <div class="w-full grid grid-cols-2 gap-2.5 mt-5">
+              <div class="rounded-xl p-3 border border-current/15 bg-black/5">
+                <p class="text-[10px] uppercase tracking-wider text-muted-theme font-bold">Ukuran Modul</p>
+                <p id="qr-info-modules" class="font-mono-code font-bold text-sm sm:text-base mt-0.5">— × —</p>
+              </div>
+              <div class="rounded-xl p-3 border border-current/15 bg-black/5">
+                <p class="text-[10px] uppercase tracking-wider text-muted-theme font-bold">Versi QR</p>
+                <p id="qr-info-version" class="font-mono-code font-bold text-sm sm:text-base mt-0.5">—</p>
+              </div>
+              <div class="rounded-xl p-3 border border-current/15 bg-black/5">
+                <p class="text-[10px] uppercase tracking-wider text-muted-theme font-bold">Koreksi Error</p>
+                <p id="qr-info-ecc" class="font-mono-code font-bold text-sm sm:text-base mt-0.5">M (15%)</p>
+              </div>
+              <div class="rounded-xl p-3 border border-current/15 bg-black/5">
+                <p class="text-[10px] uppercase tracking-wider text-muted-theme font-bold">Resolusi PNG</p>
+                <p id="qr-info-res" class="font-mono-code font-bold text-sm sm:text-base mt-0.5">1024×1024</p>
+              </div>
+            </div>
+            <p class="text-[11px] text-muted-theme text-center mt-3">
+              Quiet zone 4 modul otomatis diterapkan agar kamera HP cepat mengenali kode.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================
+         8. FOOTER
+    ================================================================= -->
+    <footer class="sg-footer mt-auto py-8 px-4">
+      <div class="max-w-5xl mx-auto text-center space-y-2">
+        <p class="font-display text-lg font-black tracking-wide brand-gradient-text">SKYGEN-Z07</p>
+        <p class="text-xs sm:text-sm font-semibold text-secondary-theme">Advanced Digital Tools</p>
+        <div class="pt-2 text-xs text-muted-theme space-y-1">
+          <p>Created with creativity.</p>
+          <p>
+            <a href="https://wa.me/6283844801622?s=t" target="_blank" rel="noopener noreferrer"
+               class="underline font-semibold hover:opacity-80" style="color: #25d366;">
+              Contact Admin via WhatsApp.
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================
+       5. TOMBOL ADMIN / KONTAK WHATSAPP MENGAMBANG (FAB)
+  =================================================================== -->
+  <div id="wa-fab-wrap">
+    <span id="wa-fab-tooltip">Hubungi Admin</span>
+    <a id="wa-fab" href="https://wa.me/6283844801622?s=t" target="_blank" rel="noopener noreferrer"
+       aria-label="Hubungi Admin melalui WhatsApp" title="Hubungi Admin">
+      <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.14h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.22 8.22 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.82c0 4.55-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.22-.08-.39-.13-.56.12-.16.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.38-1.73-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.4-.41-.56-.42h-.47c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.13.16 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.22-.16-.47-.29z"/>
+      </svg>
+      <span class="wa-label">Tanya Admin</span>
+    </a>
+  </div>
+
+  <!-- ===================================================================
+       3. MODAL PENGATURAN TEMA (5 TEMA GLOBAL)
+  =================================================================== -->
+  <div id="theme-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="theme-modal-title">
+    <div class="modal-panel sg-card p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 id="theme-modal-title" class="font-display text-lg font-black">Pilih Tema UI</h2>
+          <p class="text-xs text-muted-theme">Tersimpan otomatis di perangkat Anda.</p>
+        </div>
+        <button id="btn-close-theme" type="button" class="sg-btn-secondary !min-h-[38px] !px-3 !py-1.5 text-sm" aria-label="Tutup menu tema">✕</button>
+      </div>
+
+      <div id="theme-options-list" class="grid grid-cols-1 gap-2.5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL PWA / INSTALL ANDROID GUIDE
+  =================================================================== -->
+  <div id="pwa-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title">
+    <div class="modal-panel sg-card p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="pwa-modal-title" class="font-display text-lg font-black">Install SkyGen-z07</h2>
+        <button id="btn-close-pwa" type="button" class="sg-btn-secondary !min-h-[38px] !px-3 !py-1.5 text-sm" aria-label="Tutup info PWA">✕</button>
+      </div>
+      <p class="text-sm text-secondary-theme leading-relaxed">
+        Aplikasi ini telah dilengkapi konfigurasi <strong>Mobile-First PWA</strong> dan meta tag Android standalone agar nyaman digunakan di layar penuh maupun dibungkus menjadi APK via <strong>WebView / PWABuilder</strong>.
+      </p>
+      <div class="rounded-xl p-4 border border-current/15 bg-black/5 text-xs sm:text-sm space-y-2">
+        <p><strong>1. Chrome Android:</strong> Ketuk ikon menu <strong>(⋮)</strong> lalu pilih <strong>"Tambahkan ke Layar Utama"</strong> atau <strong>"Install aplikasi"</strong>.</p>
+        <p><strong>2. Safari iOS:</strong> Ketuk tombol <strong>Bagikan</strong> → pilih <strong>"Tambahkan ke Layar Utama"</strong>.</p>
+        <p><strong>3. Mode Offline:</strong> Fitur <strong>QR Generator</strong> dan <strong>WhatsApp Diagnostic</strong> tetap bekerja 100% tanpa koneksi internet.</p>
+      </div>
+      <button id="btn-trigger-pwa-install" type="button" class="hidden sg-btn-primary ripple-btn w-full text-sm">
+        Pasang Aplikasi Sekarang
+      </button>
+      <button id="btn-pwa-ok" type="button" class="sg-btn-secondary ripple-btn w-full text-sm">
+        Mengerti
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ===================================================================
+       JAVASCRIPT MODULAR APPLICATION ENGINE
+  =================================================================== -->
+  <script>
+  (() => {
+    'use strict';
+
+    /* =================================================================
+       1. UTILITIES: SAFE STORAGE, CLIPBOARD, TOAST, RIPPLE, SOUND
+    ================================================================= */
+    const STORAGE_KEY_THEME = 'skygen_z07_theme';
+    const STORAGE_KEY_SOUND = 'skygen_z07_sound';
+
+    const safeStorage = {
+      get(key, fallback) {
+        try {
+          const val = window.localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      },
+      set(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (err) {
+          // Graceful fail in restricted WebViews
+        }
+      }
+    };
+
+    // Subtle synthesized Web Audio UI sound effects (no external files)
+    let soundEnabled = safeStorage.get(STORAGE_KEY_SOUND, '1') === '1';
+    let audioCtx = null;
+
+    function playSfx(type) {
+      if (!soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(620, now);
+          osc.frequency.exponentialRampToValueAtTime(980, now + 0.06);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now);
+          osc.stop(now + 0.075);
+        } else if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.07);
+          osc.frequency.setValueAtTime(783.99, now + 0.14);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === 'warp') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.55);
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+          osc.start(now);
+          osc.stop(now + 0.7);
+        }
+      } catch (err) {
+        // Audio gracefully skipped
+      }
+    }
+
+    function updateSoundIcons() {
+      const onIcon = document.getElementById('icon-sound-on');
+      const offIcon = document.getElementById('icon-sound-off');
+      if (onIcon && offIcon) {
+        onIcon.classList.toggle('hidden', !soundEnabled);
+        offIcon.classList.toggle('hidden', soundEnabled);
+      }
+    }
+
+    // Toast notification system (replaces alert())
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const icons = {
+        success: '✅',
+        error: '⚠️',
+        warning: '⚡',
+        info: '✨'
+      };
+      const el = document.createElement('div');
+      el.className = 'sg-toast';
+      if (type === 'success') el.style.borderColor = '#10b981';
+      if (type === 'error') el.style.borderColor = '#ef4444';
+      if (type === 'warning') el.style.borderColor = '#f59e0b';
+
+      const iconSpan = document.createElement('span');
+      iconSpan.textContent = icons[type] || '✨';
+      const msgSpan = document.createElement('span');
+      msgSpan.textContent = message;
+      el.appendChild(iconSpan);
+      el.appendChild(msgSpan);
+
+      container.appendChild(el);
+      setTimeout(() => {
+        el.classList.add('out');
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    // Iframe-safe clipboard helper using document.execCommand('copy')
+    function copyTextToClipboard(text) {
+      if (!text) return false;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // Safe HTML escaper
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    // Global ripple click effect
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.ripple-btn');
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const wave = document.createElement('span');
+      wave.className = 'ripple-wave';
+      wave.style.width = `${size}px`;
+      wave.style.height = `${size}px`;
+      wave.style.left = `${e.clientX - rect.left - size / 2}px`;
+      wave.style.top = `${e.clientY - rect.top - size / 2}px`;
+      btn.appendChild(wave);
+      setTimeout(() => wave.remove(), 650);
+    });
+
+    /* =================================================================
+       2. PWA MANIFEST & SERVICE WORKER (SELF-CONTAINED)
+    ================================================================= */
+    let deferredInstallPrompt = null;
+
+    function initPwaSupport() {
+      try {
+        const iconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#00f5ff'/><stop offset='50%' stop-color='#8b5cf6'/><stop offset='100%' stop-color='#ff2a9d'/></linearGradient></defs><rect width='192' height='192' rx='36' fill='#050614'/><rect x='14' y='14' width='164' height='164' rx='28' fill='none' stroke='url(#g)' stroke-width='8'/><text x='96' y='112' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='56' fill='#ffffff'>Z07</text></svg>`;
+        const iconUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
+        const manifestObj = {
+          name: 'SkyGen-z07 — Advanced Multi-Tool',
+          short_name: 'SkyGen-z07',
+          description: 'Create • Generate • Validate — WhatsApp Diagnostic & QR Generator.',
+          start_url: '.',
+          display: 'standalone',
+          orientation: 'portrait-primary',
+          background_color: '#040614',
+          theme_color: '#050614',
+          icons: [
+            { src: iconUri, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconUri, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+
+        const manifestLink = document.getElementById('pwa-manifest');
+        if (manifestLink) {
+          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          manifestLink.href = URL.createObjectURL(manifestBlob);
+        }
+
+        // Capture install prompt on Android Chrome
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          const btn = document.getElementById('btn-trigger-pwa-install');
+          if (btn) btn.classList.remove('hidden');
+        });
+
+        // Register lightweight inline service worker when supported by origin
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          const swCode = `
+            self.addEventListener('install', (e) => { self.skipWaiting(); });
+            self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
+            self.addEventListener('fetch', (e) => {
+              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'text/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+      } catch (err) {
+        // Safe ignore in sandboxed WebView / data URL contexts
+      }
+    }
+
+    /* =================================================================
+       3. THEME ENGINE (5 COMPLETE GLOBAL THEMES + AMBIENT CANVAS)
+    ================================================================= */
+    const THEMES = [
+      {
+        id: 'manga',
+        name: 'Manga UI',
+        desc: 'Gaya panel komik, garis tinta tegas, pop-art & dekorasi karakter.',
+        colorBar: ['#ff2e63', '#ffd93d', '#00b4d8', '#111111'],
+        metaColor: '#ffd93d'
+      },
+      {
+        id: 'pixel',
+        name: 'Pixel Art',
+        desc: 'Tampilan 8-bit retro gaming, tombol kotak & animasi blok piksel.',
+        colorBar: ['#38b764', '#ffcd75', '#ef7d57', '#1a1c2c'],
+        metaColor: '#1a1c2c'
+      },
+      {
+        id: 'glass',
+        name: 'Liquid Glass',
+        desc: 'Transparansi kaca buram, aurora bergerak & pantulan cahaya.',
+        colorBar: ['#67e8f9', '#c4b5fd', '#f9a8d4', '#1e3a8a'],
+        metaColor: '#1b2845'
+      },
+      {
+        id: 'galaxy',
+        name: 'Anime Galaxy',
+        desc: 'Galaksi luar angkasa neon, partikel bintang & efek hologram.',
+        colorBar: ['#00f5ff', '#9b5de5', '#ff2a9d', '#040614'],
+        metaColor: '#050614'
+      },
+      {
+        id: 'pro',
+        name: 'Professional Standard',
+        desc: 'Minimalis biru-putih yang bersih dan rapi untuk harian.',
+        colorBar: ['#2563eb', '#0ea5e9', '#cbd5e1', '#ffffff'],
+        metaColor: '#ffffff'
+      }
+    ];
+
+    let activeTheme = safeStorage.get(STORAGE_KEY_THEME, 'galaxy');
+    if (!THEMES.some(t => t.id === activeTheme)) activeTheme = 'galaxy';
+
+    function applyTheme(themeId, silent = false) {
+      const theme = THEMES.find(t => t.id === themeId) || THEMES[3];
+      activeTheme = theme.id;
+      document.documentElement.setAttribute('data-theme', theme.id);
+      safeStorage.set(STORAGE_KEY_THEME, theme.id);
+
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) metaTheme.setAttribute('content', theme.metaColor);
+
+      const label = document.getElementById('current-theme-label');
+      if (label) label.textContent = theme.name.split(' ')[0];
+
+      // Update contrast fixes on dashboard card links for light themes
+      const waLink = document.querySelector('[data-theme-fix="wa-link-label"]')?.parentElement;
+      const qrLink = document.querySelector('[data-theme-fix="qr-link-label"]')?.parentElement;
+      if (waLink && qrLink) {
+        if (theme.id === 'manga') {
+          waLink.style.color = '#d90429';
+          qrLink.style.color = '#0077b6';
+        } else if (theme.id === 'pro') {
+          waLink.style.color = '#059669';
+          qrLink.style.color = '#2563eb';
+        } else {
+          waLink.style.color = 'var(--accent-1)';
+          qrLink.style.color = 'var(--accent-2)';
+        }
+      }
+
+      renderThemeOptions();
+      rebuildAmbientParticles();
+      if (!silent) {
+        playSfx('click');
+        showToast(`Tema berubah ke ${theme.name}`, 'info');
+      }
+    }
+
+    function renderThemeOptions() {
+      const list = document.getElementById('theme-options-list');
+      if (!list) return;
+      list.innerHTML = '';
+
+      THEMES.forEach((t) => {
+        const isCurrent = t.id === activeTheme;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ripple-btn w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 cursor-pointer';
+        btn.style.borderWidth = isCurrent ? '2.5px' : '1.5px';
+        btn.style.borderColor = isCurrent ? 'var(--accent-1)' : 'var(--border-color)';
+        btn.style.background = isCurrent ? 'var(--badge-bg)' : 'var(--bg-input)';
+
+        const swatches = t.colorBar.map(c =>
+          `<span class="inline-block w-4 h-4 rounded-full border border-black/20" style="background:${c}"></span>`
+        ).join('');
+
+        btn.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm" style="color:var(--text-primary)">${escapeHtml(t.name)}</span>
+              ${isCurrent ? '<span class="sg-badge !py-0.5 !px-2 !text-[10px]">Aktif</span>' : ''}
+            </div>
+            <p class="text-xs mt-0.5" style="color:var(--text-muted)">${escapeHtml(t.desc)}</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">${swatches}</div>
+        `;
+        btn.addEventListener('click', () => {
+          applyTheme(t.id);
+          closeModal('theme-modal');
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    /* Ambient floating particles canvas (stars for Galaxy, pixel blocks for Pixel) */
+    const ambientCanvas = document.getElementById('ambient-canvas');
+    const ambientCtx = ambientCanvas ? ambientCanvas.getContext('2d') : null;
+    let ambientParticles = [];
+    let ambientRaf = null;
+
+    function resizeAmbientCanvas() {
+      if (!ambientCanvas) return;
+      ambientCanvas.width = window.innerWidth;
+      ambientCanvas.height = window.innerHeight;
+    }
+
+    function rebuildAmbientParticles() {
+      if (!ambientCanvas) return;
+      resizeAmbientCanvas();
+      ambientParticles = [];
+      const w = ambientCanvas.width;
+      const h = ambientCanvas.height;
+
+      if (activeTheme === 'galaxy') {
+        const count = Math.min(130, Math.floor((w * h) / 9000));
+        const palette = ['#ffffff', '#7ef9ff', '#c4b5fd', '#ff8bd2'];
+        for (let i = 0; i < count; i++) {
+          ambientParticles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.9 + 0.4,
+            vx: (Math.random() - 0.5) * 0.16,
+            vy: (Math.random() - 0.5) * 0.16,
+            a: Math.random() * 0.7 + 0.25,
+            tw: Math.random() * Math.PI * 2,
+            c: palette[i % palette.length]
+          });
+        }
+      } else if (activeTheme === 'pixel') {
+        const colors = ['#38b764', '#ffcd75', '#ef7d57', '#29adff', '#b13e53'];
+        for (let i = 0; i < 28; i++) {
+          ambientParticles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            s: (Math.floor(Math.random() * 3) + 2) * 4,
+            vy: -(Math.random() * 0.45 + 0.2),
+            c: colors[i % colors.length],
+            a: 0.25 + Math.random() * 0.3
+          });
+        }
+      }
+    }
+
+    function animateAmbient() {
+      if (!ambientCtx || !ambientCanvas) return;
+      const w = ambientCanvas.width;
+      const h = ambientCanvas.height;
+      ambientCtx.clearRect(0, 0, w, h);
+
+      if (activeTheme === 'galaxy') {
+        for (let i = 0; i < ambientParticles.length; i++) {
+          const p = ambientParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.tw += 0.025;
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h;
+          if (p.y > h) p.y = 0;
+
+          const alpha = p.a * (0.6 + 0.4 * Math.sin(p.tw));
+          ambientCtx.globalAlpha = alpha;
+          ambientCtx.fillStyle = p.c;
+          ambientCtx.beginPath();
+          ambientCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ambientCtx.fill();
+        }
+        ambientCtx.globalAlpha = 1;
+      } else if (activeTheme === 'pixel') {
+        for (let i = 0; i < ambientParticles.length; i++) {
+          const p = ambientParticles[i];
+          p.y += p.vy;
+          if (p.y + p.s < 0) {
+            p.y = h + p.s;
+            p.x = Math.random() * w;
+          }
+          ambientCtx.globalAlpha = p.a;
+          ambientCtx.fillStyle = p.c;
+          ambientCtx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s);
+        }
+        ambientCtx.globalAlpha = 1;
+      }
+
+      ambientRaf = requestAnimationFrame(animateAmbient);
+    }
+
+    /* =================================================================
+       4. NAVIGATION, MODALS, SCROLL REVEAL & CARD TILT
+    ================================================================= */
+    function navigateTo(pageId) {
+      playSfx('click');
+      const pages = ['dashboard', 'whatsapp', 'qr'];
+      pages.forEach((p) => {
+        const el = document.getElementById(`page-${p}`);
+        if (el) el.classList.toggle('active', p === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (pageId === 'qr') {
+        // Ensure QR renders cleanly when page opens
+        setTimeout(() => generateQrCode(true), 60);
+      }
+      initScrollReveals();
+    }
+
+    function openModal(id) {
+      playSfx('click');
+      document.getElementById(id)?.classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id)?.classList.remove('open');
+    }
+
+    function initScrollReveals() {
+      const items = document.querySelectorAll('.reveal-on-scroll');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('revealed'));
+        return;
+      }
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(el => obs.observe(el));
+    }
+
+    // Subtle 3D tilt effect on desktop pointers only
+    function initCardTilt() {
+      if (window.matchMedia('(pointer: coarse)').matches) return;
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          if (activeTheme === 'manga' || activeTheme === 'pixel') return;
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-3px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    /* =================================================================
+       5. GALAXY BLOCK UNIVERSE 3D INTRO (THREE.JS + CANVAS 2D FALLBACK)
+       Blocks fall from top, spin, hover, then assemble into SKYGEN-Z07!
+    ================================================================= */
+    const VOXEL_FONT = {
+      'S': ['01111','10000','01110','00001','11110'],
+      'K': ['10001','10010','11100','10010','10001'],
+      'Y': ['10001','01010','00100','00100','00100'],
+      'G': ['01111','10000','10111','10001','01111'],
+      'E': ['11111','10000','11110','10000','11111'],
+      'N': ['10001','11001','10101','10011','10001'],
+      '-': ['00000','00000','11111','00000','00000'],
+      'Z': ['11111','00010','00100','01000','11111'],
+      '0': ['01110','10011','10101','11001','01110'],
+      '7': ['11111','00010','00100','01000','01000']
+    };
+
+    function buildTextVoxels(isPortrait) {
+      const lines = isPortrait ? ['SKYGEN', '-Z07'] : ['SKYGEN-Z07'];
+      const coords = [];
+      const rowHeight = 5;
+      const lineGap = 2;
+      const totalH = lines.length * rowHeight + (lines.length - 1) * lineGap;
+      const yOffsetTop = (totalH - 1) / 2;
+
+      lines.forEach((line, lIdx) => {
+        const lineWidth = line.length * 6 - 1;
+        const xOffset = -(lineWidth - 1) / 2;
+        const baseY = yOffsetTop - lIdx * (rowHeight + lineGap);
+
+        for (let cIdx = 0; cIdx < line.length; cIdx++) {
+          const ch = line[cIdx];
+          const glyph = VOXEL_FONT[ch];
+          if (!glyph) continue;
+          const charX = xOffset + cIdx * 6;
+          for (let r = 0; r < glyph.length; r++) {
+            for (let c = 0; c < glyph[r].length; c++) {
+              if (glyph[r][c] === '1') {
+                coords.push({
+                  gx: charX + c,
+                  gy: baseY - r,
+                  normX: (charX + c) / (lineWidth / 2)
+                });
+              }
+            }
+          }
+        }
+      });
+      return coords;
+    }
+
+    const introController = {
+      active: false,
+      warping: false,
+      rafId: null,
+      cleanup: null,
+      pointerX: 0,
+      pointerY: 0,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      start() {
+        this.stop();
+        const screen = document.getElementById('intro-screen');
+        const loader = document.getElementById('intro-loader');
+        const container = document.getElementById('intro-canvas-container');
+        if (!screen || !container) return;
+
+        this.active = true;
+        this.warping = false;
+        this.pointerX = 0;
+        this.pointerY = 0;
+        screen.classList.remove('hidden-intro');
+        if (loader) loader.classList.remove('done');
+        container.innerHTML = '';
+
+        // Quick unobtrusive loading fade
+        setTimeout(() => {
+          if (loader) loader.classList.add('done');
+        }, 550);
+
+        let usedThree = false;
+        try {
+          if (window.THREE && this.supportsWebGL()) {
+            this.initThree(container);
+            usedThree = true;
+          }
+        } catch (err) {
+          usedThree = false;
+        }
+        if (!usedThree) {
+          this.initCanvas2D(container);
+        }
+      },
+      supportsWebGL() {
+        try {
+          const c = document.createElement('canvas');
+          return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+        } catch (e) {
+          return false;
+        }
+      },
+      initThree(container) {
+        const THREE = window.THREE;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const isPortrait = w < h * 1.1;
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x04061a, 0.015);
+
+        const camera = new THREE.PerspectiveCamera(50, w / h, 0.1, 220);
+        const baseCamZ = isPortrait ? 44 : 46;
+        camera.position.set(0, 1.5, baseCamZ);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+        container.appendChild(renderer.domElement);
+
+        // Lighting
+        scene.add(new THREE.AmbientLight(0x8fa8ff, 0.75));
+        const keyLight = new THREE.PointLight(0x00f5ff, 2.2, 120);
+        keyLight.position.set(16, 18, 28);
+        scene.add(keyLight);
+        const rimLight = new THREE.PointLight(0xff2a9d, 2.0, 120);
+        rimLight.position.set(-20, -10, 22);
+        scene.add(rimLight);
+        const topLight = new THREE.PointLight(0xa855f7, 1.8, 100);
+        topLight.position.set(0, 22, 10);
+        scene.add(topLight);
+
+        // Thousands of slowly drifting star particles
+        const starCount = isPortrait ? 1800 : 2800;
+        const starGeo = new THREE.BufferGeometry();
+        const starPos = new Float32Array(starCount * 3);
+        const starCol = new Float32Array(starCount * 3);
+        const sColors = [
+          new THREE.Color(0x00f5ff),
+          new THREE.Color(0x818cf8),
+          new THREE.Color(0xc084fc),
+          new THREE.Color(0xff4da6),
+          new THREE.Color(0xffffff)
+        ];
+        for (let i = 0; i < starCount; i++) {
+          starPos[i * 3] = (Math.random() - 0.5) * 160;
+          starPos[i * 3 + 1] = (Math.random() - 0.5) * 120;
+          starPos[i * 3 + 2] = (Math.random() - 0.5) * 140 - 15;
+          const c = sColors[i % sColors.length];
+          starCol[i * 3] = c.r;
+          starCol[i * 3 + 1] = c.g;
+          starCol[i * 3 + 2] = c.b;
+        }
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+        const starMat = new THREE.PointsMaterial({ size: 0.42, vertexColors: true, transparent: true, opacity: 0.9 });
+        const starPoints = new THREE.Points(starGeo, starMat);
+        scene.add(starPoints);
+
+        // Swirling Galaxy Portal Rings behind the voxel text
+        const portalGroup = new THREE.Group();
+        portalGroup.position.set(0, isPortrait ? 4 : 3.2, -14);
+        const ringDefs = [
+          { r: 13.5, tube: 0.22, color: 0x00f5ff, rotZ: 0 },
+          { r: 11.2, tube: 0.28, color: 0xa855f7, rotZ: 0.6 },
+          { r: 8.8, tube: 0.18, color: 0xff2a9d, rotZ: 1.2 },
+          { r: 16.0, tube: 0.12, color: 0x3b82f6, rotZ: 2.0 }
+        ];
+        ringDefs.forEach((d, idx) => {
+          const torus = new THREE.Mesh(
+            new THREE.TorusGeometry(d.r, d.tube, 12, 72),
+            new THREE.MeshBasicMaterial({ color: d.color, transparent: true, opacity: 0.65 - idx * 0.08 })
+          );
+          torus.rotation.x = idx * 0.18;
+          torus.rotation.z = d.rotZ;
+          portalGroup.add(torus);
+        });
+        // Inner portal core disc
+        const coreDisc = new THREE.Mesh(
+          new THREE.CircleGeometry(7.8, 48),
+          new THREE.MeshBasicMaterial({ color: 0x3b0764, transparent: true, opacity: 0.38 })
+        );
+        portalGroup.add(coreDisc);
+        portalGroup.scale.set(0.05, 0.05, 0.05);
+        scene.add(portalGroup);
+
+        // Colorful 3D Blocks assembling into SKYGEN-Z07
+        const voxels = buildTextVoxels(isPortrait);
+        const pitch = isPortrait ? 0.68 : 0.65;
+        const boxSize = isPortrait ? 0.56 : 0.54;
+        const blockGeo = new THREE.BoxGeometry(boxSize, boxSize, boxSize);
+        const textPalette = [0x00f5ff, 0x3b82f6, 0xa855f7, 0xff2a9d, 0x38bdf8];
+        const blocks = [];
+        const textGroup = new THREE.Group();
+        textGroup.position.set(0, isPortrait ? 4.2 : 3.4, 0);
+        scene.add(textGroup);
+
+        voxels.forEach((v, idx) => {
+          const colIdx = Math.floor(Math.abs((v.normX + 1) * 2.1)) % textPalette.length;
+          const color = textPalette[colIdx];
+          const mat = new THREE.MeshStandardMaterial({
+            color,
+            emissive: color,
+            emissiveIntensity: 0.42,
+            roughness: 0.25,
+            metalness: 0.55
+          });
+          const mesh = new THREE.Mesh(blockGeo, mat);
+          const targetX = v.gx * pitch;
+          const targetY = v.gy * pitch;
+          const targetZ = 0;
+
+          // Start high above screen and scattered
+          mesh.position.set(
+            targetX + (Math.random() - 0.5) * 24,
+            targetY + 26 + Math.random() * 28,
+            (Math.random() - 0.5) * 22
+          );
+          mesh.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
+          textGroup.add(mesh);
+
+          blocks.push({
+            mesh,
+            tx: targetX,
+            ty: targetY,
+            tz: targetZ,
+            delay: (idx % 24) * 0.032 + Math.random() * 0.35,
+            speed: 0.04 + Math.random() * 0.025,
+            phase: Math.random() * Math.PI * 2,
+            vx: (Math.random() - 0.5) * 0.9,
+            vy: (Math.random() - 0.5) * 0.7,
+            vz: 0.65 + Math.random() * 1.15
+          });
+        });
+
+        // Extra floating ambient universe cubes
+        const decorCubes = [];
+        const decorGeo = new THREE.BoxGeometry(0.95, 0.95, 0.95);
+        for (let i = 0; i < 26; i++) {
+          const c = textPalette[i % textPalette.length];
+          const m = new THREE.Mesh(
+            decorGeo,
+            new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.35, transparent: true, opacity: 0.72, wireframe: i % 3 === 0 })
+          );
+          m.position.set((Math.random() - 0.5) * 58, (Math.random() - 0.5) * 34, -8 - Math.random() * 24);
+          scene.add(m);
+          decorCubes.push({ m, rx: (Math.random() - 0.5) * 0.025, ry: (Math.random() - 0.5) * 0.03, py: m.position.y, ph: Math.random() * 6.28 });
+        }
+
+        const startTime = performance.now();
+        let warpStart = 0;
+
+        const onResize = () => {
+          const nw = window.innerWidth;
+          const nh = window.innerHeight;
+          camera.aspect = nw / nh;
+          camera.updateProjectionMatrix();
+          renderer.setSize(nw, nh);
+        };
+        window.addEventListener('resize', onResize);
+
+        const animate = (now) => {
+          if (!this.active) return;
+          const t = (now - startTime) * 0.001;
+
+          // Portal opening animation
+          const pTarget = Math.min(1, t / 1.3);
+          const pEase = 1 - Math.pow(1 - pTarget, 3);
+          const pScale = this.warping ? pEase + ((now - warpStart) * 0.004) : pEase * (1 + Math.sin(t * 1.4) * 0.03);
+          portalGroup.scale.set(pScale, pScale, 1);
+          portalGroup.children.forEach((child, idx) => {
+            if (idx < 4) child.rotation.z += (idx % 2 === 0 ? 0.006 : -0.008) * (this.warping ? 6 : 1);
+          });
+
+          // Star drift
+          starPoints.rotation.y += 0.0005;
+          starPoints.rotation.x += 0.0002;
+
+          // Blocks fall, tumble, then assemble smoothly into SKYGEN-Z07
+          if (!this.warping) {
+            blocks.forEach((b) => {
+              if (t < b.delay) return;
+              b.mesh.position.x += (b.tx - b.mesh.position.x) * b.speed;
+              const floatY = b.ty + Math.sin(t * 2.2 + b.phase) * 0.12;
+              b.mesh.position.y += (floatY - b.mesh.position.y) * b.speed;
+              b.mesh.position.z += (b.tz - b.mesh.position.z) * b.speed;
+
+              const dist = Math.abs(b.mesh.position.y - b.ty) + Math.abs(b.mesh.position.x - b.tx);
+              if (dist > 0.35) {
+                b.mesh.rotation.x += 0.07;
+                b.mesh.rotation.y += 0.08;
+              } else {
+                b.mesh.rotation.x *= 0.86;
+                b.mesh.rotation.y *= 0.86;
+                b.mesh.rotation.z *= 0.86;
+              }
+            });
+
+            // Camera gentle parallax from mouse/touch
+            const targetCamX = this.pointerX * 7;
+            const targetCamY = 1.5 - this.pointerY * 4;
+            camera.position.x += (targetCamX - camera.position.x) * 0.05;
+            camera.position.y += (targetCamY - camera.position.y) * 0.05;
+            camera.position.z += (baseCamZ - camera.position.z) * 0.05;
+            camera.lookAt(0, isPortrait ? 3.5 : 2.8, 0);
+          } else {
+            if (warpStart === 0) warpStart = now;
+            const wt = (now - warpStart) * 0.001;
+            // Blocks fly straight past the camera!
+            blocks.forEach((b) => {
+              b.mesh.position.x += b.vx * (1 + wt * 3.5);
+              b.mesh.position.y += b.vy * (1 + wt * 3.5);
+              b.mesh.position.z += b.vz * (1.8 + wt * 5.2);
+              b.mesh.rotation.x += 0.14;
+              b.mesh.rotation.y += 0.18;
+            });
+            starPoints.position.z += 2.2;
+            camera.position.z -= (0.9 + wt * 2.1);
+            camera.lookAt(0, 3.2, -50);
+          }
+
+          decorCubes.forEach((d) => {
+            d.m.rotation.x += d.rx;
+            d.m.rotation.y += d.ry;
+            d.m.position.y = d.py + Math.sin(t + d.ph) * 1.1;
+            if (this.warping) d.m.position.z += 1.9;
+          });
+
+          renderer.render(scene, camera);
+          this.rafId = requestAnimationFrame(animate);
+        };
+
+        this.rafId = requestAnimationFrame(animate);
+        this.cleanup = () => {
+          window.removeEventListener('resize', onResize);
+          try {
+            renderer.dispose();
+            starGeo.dispose();
+            blockGeo.dispose();
+            decorGeo.dispose();
+          } catch (err) {}
+        };
+      },
+      // Crisp Canvas 2D pseudo-3D fallback if Three.js CDN is offline/unavailable
+      initCanvas2D(container) {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        container.appendChild(canvas);
+
+        let w = window.innerWidth;
+        let h = window.innerHeight;
+        const resize = () => {
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = w;
+          canvas.height = h;
+        };
+        resize();
+        window.addEventListener('resize', resize);
+
+        const isPortrait = w < h * 1.1;
+        const stars = Array.from({ length: 240 }, () => ({
+          x: (Math.random() - 0.5) * w * 1.5,
+          y: (Math.random() - 0.5) * h * 1.5,
+          z: Math.random() * 800 + 80,
+          c: ['#00f5ff', '#a855f7', '#ff2a9d', '#ffffff'][Math.floor(Math.random() * 4)]
+        }));
+
+        const voxels = buildTextVoxels(isPortrait);
+        const pitch = isPortrait ? Math.max(7, Math.min(11, w / 42)) : Math.max(10, Math.min(15, w / 72));
+        const palette = ['#00f5ff', '#3b82f6', '#a855f7', '#ff2a9d'];
+        const blocks = voxels.map((v, idx) => ({
+          tx: v.gx * pitch,
+          ty: v.gy * pitch - h * 0.08,
+          x: v.gx * pitch + (Math.random() - 0.5) * 260,
+          y: -h * 0.7 - Math.random() * 500,
+          z: Math.random() * 220,
+          tz: 0,
+          vx: (Math.random() - 0.5) * 18,
+          vy: (Math.random() - 0.5) * 16,
+          vz: 12 + Math.random() * 18,
+          c: palette[Math.floor(Math.abs(v.normX * 2.5)) % palette.length],
+          ph: idx * 0.1
+        }));
+
+        const start = performance.now();
+        let warpStart = 0;
+
+        const loop = (now) => {
+          if (!this.active) return;
+          const t = (now - start) * 0.001;
+          ctx.fillStyle = 'rgba(5, 7, 25, 0.45)';
+          ctx.fillRect(0, 0, w, h);
+
+          // Galaxy portal glow rings
+          const cx = w / 2 + this.pointerX * 30;
+          const cy = h * 0.43 + this.pointerY * 20;
+          const pr = Math.min(w, h) * 0.34 * Math.min(1, t / 1.1);
+          const ringColors = ['#00f5ff', '#a855f7', '#ff2a9d'];
+          ringColors.forEach((col, i) => {
+            ctx.beginPath();
+            ctx.arc(cx, cy, pr * (0.72 + i * 0.18) + (this.warping ? (now - warpStart) * 0.5 : 0), t * (i % 2 ? -1 : 1), t * (i % 2 ? -1 : 1) + Math.PI * 1.55);
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 3;
+            ctx.globalAlpha = 0.55;
+            ctx.stroke();
+          });
+          ctx.globalAlpha = 1;
+
+          // Stars
+          stars.forEach((s) => {
+            s.z -= this.warping ? 28 : 1.8;
+            if (s.z < 10) s.z = 850;
+            const scale = 320 / s.z;
+            const sx = cx + s.x * scale;
+            const sy = cy + s.y * scale;
+            ctx.fillStyle = s.c;
+            ctx.beginPath();
+            ctx.arc(sx, sy, Math.max(0.8, 1.8 * scale), 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // Voxel Blocks forming SKYGEN-Z07
+          const fov = 420;
+          blocks.forEach((b) => {
+            if (!this.warping) {
+              b.x += (b.tx - b.x) * 0.065;
+              b.y += (b.ty + Math.sin(t * 2 + b.ph) * 2.5 - b.y) * 0.065;
+              b.z += (b.tz - b.z) * 0.065;
+            } else {
+              if (warpStart === 0) warpStart = now;
+              b.x += b.vx;
+              b.y += b.vy;
+              b.z -= b.vz;
+            }
+            const dz = fov + b.z;
+            if (dz <= 10) return;
+            const scale = fov / dz;
+            const px = cx + b.x * scale;
+            const py = cy + b.y * scale;
+            const sz = Math.max(2, pitch * 0.85 * scale);
+            ctx.fillStyle = b.c;
+            ctx.shadowColor = b.c;
+            ctx.shadowBlur = 10;
+            ctx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
+          });
+          ctx.shadowBlur = 0;
+
+          this.rafId = requestAnimationFrame(loop);
+        };
+        this.rafId = requestAnimationFrame(loop);
+        this.cleanup = () => window.removeEventListener('resize', resize);
+      },
+      triggerEnter() {
+        if (this.warping) return;
+        this.warping = true;
+        playSfx('warp');
+
+        const wave = document.getElementById('intro-shockwave');
+        if (wave) {
+          wave.classList.remove('boom');
+          void wave.offsetWidth;
+          wave.classList.add('boom');
+        }
+
+        const screen = document.getElementById('intro-screen');
+        setTimeout(() => {
+          if (screen) screen.classList.add('hidden-intro');
+          setTimeout(() => {
+            this.stop();
+            initScrollReveals();
+          }, 680);
+        }, 560);
+      },
+      stop() {
+        this.active = false;
+        if (this.rafId) cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+        if (this.cleanup) {
+          this.cleanup();
+          this.cleanup = null;
+        }
+      }
+    };
+
+    // Camera parallax pointer & touch drag handlers on Intro
+    const introScreenEl = document.getElementById('intro-screen');
+    if (introScreenEl) {
+      introScreenEl.addEventListener('pointermove', (e) => {
+        if (!introController.active) return;
+        introController.pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
+        introController.pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+      introScreenEl.addEventListener('touchmove', (e) => {
+        if (!introController.active || !e.touches[0]) return;
+        introController.pointerX = (e.touches[0].clientX / window.innerWidth - 0.5) * 2;
+        introController.pointerY = (e.touches[0].clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
+    }
+
+    /* =================================================================
+       6. FITUR 01 — WHATSAPP DIAGNOSTIC ENGINE
+    ================================================================= */
+    const COUNTRY_PREFIXES = [
+      { code: '62', name: 'Indonesia', flag: '🇮🇩' },
+      { code: '60', name: 'Malaysia', flag: '🇲🇾' },
+      { code: '65', name: 'Singapura', flag: '🇸🇬' },
+      { code: '66', name: 'Thailand', flag: '🇹🇭' },
+      { code: '63', name: 'Filipina', flag: '🇵🇭' },
+      { code: '84', name: 'Vietnam', flag: '🇻🇳' },
+      { code: '81', name: 'Jepang', flag: '🇯🇵' },
+      { code: '82', name: 'Korea Selatan', flag: '🇰🇷' },
+      { code: '86', name: 'Tiongkok', flag: '🇨🇳' },
+      { code: '91', name: 'India', flag: '🇮🇳' },
+      { code: '61', name: 'Australia', flag: '🇦🇺' },
+      { code: '44', name: 'Inggris', flag: '🇬🇧' },
+      { code: '49', name: 'Jerman', flag: '🇩🇪' },
+      { code: '33', name: 'Prancis', flag: '🇫🇷' },
+      { code: '31', name: 'Belanda', flag: '🇳🇱' },
+      { code: '966', name: 'Arab Saudi', flag: '🇸🇦' },
+      { code: '971', name: 'UEA', flag: '🇦🇪' },
+      { code: '90', name: 'Turki', flag: '🇹🇷' },
+      { code: '1', name: 'AS / Kanada', flag: '🇺🇸' }
+    ];
+
+    function detectCountry(digits) {
+      for (const c of COUNTRY_PREFIXES) {
+        if (digits.startsWith(c.code)) return c;
+      }
+      return { code: '?', name: 'Internasional', flag: '🌍' };
+    }
+
+    function runWhatsAppDiagnostic(e) {
+      if (e) e.preventDefault();
+
+      const rawPhone = (document.getElementById('wa-phone-input')?.value || '').trim();
+      const rawUrl = (document.getElementById('wa-url-input')?.value || '').trim();
+      const rawMsg = document.getElementById('wa-msg-input')?.value || '';
+
+      // 1. Validate empty input
+      if (!rawPhone) {
+        showToast('Nomor WhatsApp tidak boleh kosong.', 'error');
+        document.getElementById('wa-phone-input')?.focus();
+        return;
+      }
+
+      const checks = [];
+      let statusLevel = 'valid'; // 'valid' | 'warn' | 'invalid'
+
+      // Check illegal alphabetic characters
+      const hasLetters = /[a-zA-Z]/.test(rawPhone);
+      if (hasLetters) {
+        statusLevel = 'invalid';
+        checks.push({ label: 'Karakter Nomor', value: 'Mengandung huruf (tidak valid)', state: 'err' });
+      }
+
+      // 2. Strip spaces, dashes, dots, parentheses, invisible unicode chars
+      let cleaned = rawPhone.replace(/[\s\-().\u200B-\u200F\u202A-\u202E]/g, '');
+      let hadFormattingChars = cleaned !== rawPhone;
+
+      // Remove leading + or 00 international prefix
+      if (cleaned.startsWith('+')) {
+        cleaned = cleaned.slice(1);
+      } else if (cleaned.startsWith('00')) {
+        cleaned = cleaned.slice(2);
+      }
+
+      const digitsOnly = cleaned.replace(/\D/g, '');
+      let normalized = digitsOnly;
+      let normalizationNote = 'Tidak ada perubahan';
+
+      // 3. Indonesian +62 normalization rules
+      if (/^08\d+$/.test(digitsOnly)) {
+        normalized = '62' + digitsOnly.slice(1);
+        normalizationNote = 'Format lokal 08 → dinormalisasi ke +62';
+      } else if (/^620\d+$/.test(digitsOnly)) {
+        normalized = '62' + digitsOnly.slice(3);
+        normalizationNote = 'Angka 0 setelah +62 dibersihkan otomatis';
+        if (statusLevel === 'valid') statusLevel = 'warn';
+      } else if (/^8\d{8,12}$/.test(digitsOnly)) {
+        normalized = '62' + digitsOnly;
+        normalizationNote = 'Diasumsikan kode negara Indonesia (+62)';
+        if (statusLevel === 'valid') statusLevel = 'warn';
+      } else if (digitsOnly.startsWith('62')) {
+        normalizationNote = 'Sudah memakai kode negara +62';
+      } else if (digitsOnly.length >= 7) {
+        normalizationNote = 'Format internasional';
+      }
+
+      checks.push({
+        label: 'Normalisasi Nomor',
+        value: normalized ? `+${normalized}` : 'Kosong',
+        note: hadFormattingChars ? `${normalizationNote} (pemisah dibersihkan)` : normalizationNote,
+        state: hasLetters || !normalized ? 'err' : (statusLevel === 'warn' ? 'warn' : 'ok')
+      });
+
+      // 4. International E.164 length validation (7..15 digits)
+      const country = detectCountry(normalized);
+      if (normalized.length < 7 || normalized.length > 15) {
+        statusLevel = 'invalid';
+        checks.push({
+          label: 'Panjang Digit E.164',
+          value: `${normalized.length} digit (tidak valid)`,
+          note: 'Standar internasional membutuhkan 7–15 digit.',
+          state: 'err'
+        });
+      } else if (normalized.startsWith('62')) {
+        // Extra helpful Indonesian mobile prefix check
+        if (!normalized.startsWith('628')) {
+          if (statusLevel === 'valid') statusLevel = 'warn';
+          checks.push({
+            label: 'Struktur Nomor ID',
+            value: `${normalized.length} digit (non-seluler?)`,
+            note: 'Nomor ponsel Indonesia umumnya diawali +628.',
+            state: 'warn'
+          });
+        } else if (normalized.length < 10 || normalized.length > 15) {
+          if (statusLevel === 'valid') statusLevel = 'warn';
+          checks.push({
+            label: 'Struktur Nomor ID',
+            value: `${normalized.length} digit (periksa ulang)`,
+            note: 'Umumnya 10–14 digit termasuk kode 62.',
+            state: 'warn'
+          });
+        } else {
+          checks.push({
+            label: 'Panjang Digit E.164',
+            value: `${normalized.length} digit (valid)`,
+            note: 'Sesuai standar nomor ponsel Indonesia (+628).',
+            state: 'ok'
+          });
+        }
+      } else {
+        checks.push({
+          label: 'Panjang Digit E.164',
+          value: `${normalized.length} digit (valid)`,
+          note: 'Memenuhi rentang 7–15 digit internasional.',
+          state: 'ok'
+        });
+      }
+
+      // 5. Optional wa.me URL validation & phone match check
+      if (rawUrl) {
+        let candidate = rawUrl;
+        const missingProto = !/^https?:\/\//i.test(candidate);
+        if (missingProto) candidate = 'https://' + candidate;
+
+        try {
+          const parsed = new URL(candidate);
+          const host = parsed.hostname.toLowerCase();
+
+          if (host === 'wa.me') {
+            const pathPart = parsed.pathname.replace(/^\/+|\/+$/g, '');
+            const urlDigits = pathPart.replace(/\D/g, '');
+            const isCleanDigits = /^\d{7,15}$/.test(pathPart);
+
+            if (!isCleanDigits) {
+              if (statusLevel !== 'invalid') statusLevel = 'warn';
+              checks.push({
+                label: 'Format Tautan wa.me',
+                value: 'Path nomor perlu diperiksa',
+                note: 'Gunakan hanya angka tanpa + atau spasi setelah wa.me/',
+                state: 'warn'
+              });
+            } else if (missingProto) {
+              if (statusLevel !== 'invalid') statusLevel = 'warn';
+              checks.push({
+                label: 'Format Tautan wa.me',
+                value: 'Tanpa protokol https://',
+                note: 'Disarankan memakai awalan https://wa.me/',
+                state: 'warn'
+              });
+            } else {
+              checks.push({
+                label: 'Format Tautan wa.me',
+                value: 'URL wa.me valid ✅',
+                note: `Protokol: ${parsed.protocol.replace(':', '')} • Host: wa.me`,
+                state: 'ok'
+              });
+            }
+
+            // Compare number in URL vs normalized input
+            if (urlDigits && normalized) {
+              const normUrl = /^08\d+$/.test(urlDigits) ? '62' + urlDigits.slice(1) : urlDigits;
+              if (normUrl === normalized) {
+                checks.push({
+                  label: 'Kecocokan Nomor URL',
+                  value: 'Sesuai (+' + urlDigits + ')',
+                  note: 'Nomor di dalam tautan sama dengan nomor input.',
+                  state: 'ok'
+                });
+              } else {
+                if (statusLevel !== 'invalid') statusLevel = 'warn';
+                checks.push({
+                  label: 'Kecocokan Nomor URL',
+                  value: 'Tidak sesuai!',
+                  note: `URL: +${urlDigits} ≠ Input: +${normalized}`,
+                  state: 'warn'
+                });
+              }
+            }
+          } else if (host === 'api.whatsapp.com' && parsed.searchParams.has('phone')) {
+            const pDigits = (parsed.searchParams.get('phone') || '').replace(/\D/g, '');
+            if (statusLevel !== 'invalid') statusLevel = 'warn';
+            checks.push({
+              label: 'Format Tautan WA',
+              value: 'Tautan api.whatsapp.com (lama)',
+              note: 'Disarankan beralih ke format ringkas https://wa.me/',
+              state: 'warn'
+            });
+            checks.push({
+              label: 'Kecocokan Nomor URL',
+              value: pDigits === normalized ? 'Sesuai' : 'Tidak sesuai!',
+              note: `URL: +${pDigits || '?'} vs Input: +${normalized}`,
+              state: pDigits === normalized ? 'ok' : 'warn'
+            });
+          } else if (host === 'chat.whatsapp.com') {
+            if (statusLevel !== 'invalid') statusLevel = 'warn';
+            checks.push({
+              label: 'Format Tautan WA',
+              value: 'Tautan Undangan Grup',
+              note: 'Ini adalah tautan grup WhatsApp, bukan tautan nomor pribadi wa.me.',
+              state: 'warn'
+            });
+          } else {
+            statusLevel = 'invalid';
+            checks.push({
+              label: 'Format Tautan WA',
+              value: 'Domain bukan wa.me',
+              note: `Domain terdeteksi: ${host}`,
+              state: 'err'
+            });
+          }
+        } catch (err) {
+          statusLevel = 'invalid';
+          checks.push({
+            label: 'Format Tautan WA',
+            value: 'URL tidak valid',
+            note: 'Periksa kembali penulisan alamat tautan.',
+            state: 'err'
+          });
+        }
+      }
+
+      // 6. Opening message encoding summary
+      const trimmedMsg = rawMsg.trim();
+      let generatedUrl = '';
+      if (statusLevel !== 'invalid' && normalized) {
+        generatedUrl = `https://wa.me/${normalized}`;
+        if (trimmedMsg) {
+          generatedUrl += `?text=${encodeURIComponent(trimmedMsg)}`;
+          checks.push({
+            label: 'Encoding Pesan',
+            value: `${trimmedMsg.length} karakter ter-encode`,
+            note: 'Siap dipakai dengan parameter ?text= (URL encoded).',
+            state: 'ok'
+          });
+        }
+      }
+
+      // Render Results Panel
+      const container = document.getElementById('wa-result-container');
+      const verdictBox = document.getElementById('wa-verdict-box');
+      const verdictIcon = document.getElementById('wa-verdict-icon');
+      const verdictTitle = document.getElementById('wa-verdict-title');
+      const verdictDesc = document.getElementById('wa-verdict-desc');
+      const countryBadge = document.getElementById('wa-country-badge');
+      const checksGrid = document.getElementById('wa-checks-grid');
+      const outputBlock = document.getElementById('wa-output-block');
+      const outputInput = document.getElementById('wa-generated-link');
+      const openBtn = document.getElementById('btn-wa-open');
+
+      if (!container || !verdictBox) return;
+      container.classList.remove('hidden');
+
+      verdictBox.className = 'rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+      if (statusLevel === 'valid') {
+        verdictBox.classList.add('status-ok');
+        verdictIcon.textContent = '✅';
+        verdictTitle.textContent = 'VALID — Siap Digunakan';
+        verdictDesc.textContent = 'Format nomor dan tautan memenuhi standar komunikasi WhatsApp resmi.';
+        playSfx('success');
+        showToast('Analisa selesai: Format VALID!', 'success');
+      } else if (statusLevel === 'warn') {
+        verdictBox.classList.add('status-warn');
+        verdictIcon.textContent = '⚡';
+        verdictTitle.textContent = 'PERLU DIPERIKSA';
+        verdictDesc.textContent = 'Ditemukan penyesuaian format atau ketidaksesuaian pada tautan pembanding.';
+        playSfx('click');
+        showToast('Periksa catatan diagnostik di bawah.', 'warning');
+      } else {
+        verdictBox.classList.add('status-err');
+        verdictIcon.textContent = '⚠️';
+        verdictTitle.textContent = 'TIDAK VALID';
+        verdictDesc.textContent = 'Format nomor atau tautan belum benar. Perbaiki input lalu analisa kembali.';
+        showToast('Format input tidak valid.', 'error');
+      }
+
+      countryBadge.textContent = `${country.flag} ${country.name} (+${country.code})`;
+
+      checksGrid.innerHTML = checks.map((item) => {
+        const cls = item.state === 'ok' ? 'status-ok' : (item.state === 'warn' ? 'status-warn' : 'status-err');
+        return `
+          <div class="rounded-xl p-3.5 ${cls}">
+            <p class="text-[11px] uppercase font-bold tracking-wider opacity-85">${escapeHtml(item.label)}</p>
+            <p class="text-sm font-bold mt-0.5 break-all">${escapeHtml(item.value)}</p>
+            ${item.note ? `<p class="text-xs mt-1 opacity-90">${escapeHtml(item.note)}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      if (generatedUrl) {
+        outputBlock.classList.remove('hidden');
+        outputInput.value = generatedUrl;
+        openBtn.href = generatedUrl;
+      } else {
+        outputBlock.classList.add('hidden');
+        outputInput.value = '';
+        openBtn.href = '#';
+      }
+
+      container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /* =================================================================
+       7. PURE-JS ISO/IEC 18004 QR CODE ENGINE (OFFLINE GUARANTEED!)
+          Supports Versions 1–10 (L/M/Q/H), UTF-8 Byte mode, RS GF(256),
+          BCH Format/Version info, all 8 masks with penalty scoring.
+          When CDN qrcode-generator@1.4.4 is loaded, Versions 1–40 also work!
+    ================================================================= */
+    const OfflineQR = (() => {
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]]);
+
+      function polyMul(p, q) {
+        const out = new Uint8Array(p.length + q.length - 1);
+        for (let i = 0; i < p.length; i++) {
+          for (let j = 0; j < q.length; j++) out[i + j] ^= gfMul(p[i], q[j]);
+        }
+        return out;
+      }
+
+      function rsEncode(data, ecCount) {
+        let gen = new Uint8Array([1]);
+        for (let i = 0; i < ecCount; i++) gen = polyMul(gen, new Uint8Array([1, EXP[i]]));
+        const res = new Uint8Array(data.length + ecCount);
+        res.set(data);
+        for (let i = 0; i < data.length; i++) {
+          const factor = res[i];
+          if (factor !== 0) {
+            for (let j = 0; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], factor);
+          }
+        }
+        return res.slice(data.length);
+      }
+
+      // Exact ISO/IEC 18004 Table 9: [ecPerBlock, g1Blocks, g1DataCW, g2Blocks, g2DataCW]
+      const RS_TABLE = {
+        L: [
+          null,
+          [7,1,19,0,0],[10,1,34,0,0],[15,1,55,0,0],[20,1,80,0,0],[26,1,108,0,0],
+          [18,2,68,0,0],[20,2,78,0,0],[24,2,97,0,0],[30,2,116,0,0],[18,2,68,2,69]
+        ],
+        M: [
+          null,
+          [10,1,16,0,0],[16,1,28,0,0],[26,1,44,0,0],[18,2,32,0,0],[24,2,43,0,0],
+          [16,4,27,0,0],[18,4,31,0,0],[22,2,38,2,39],[22,3,36,2,37],[26,4,43,1,44]
+        ],
+        Q: [
+          null,
+          [13,1,13,0,0],[22,1,22,0,0],[18,2,17,0,0],[26,2,24,0,0],[18,2,15,2,16],
+          [24,4,19,0,0],[18,2,14,4,15],[22,4,18,2,19],[20,4,16,4,17],[24,6,19,2,20]
+        ],
+        H: [
+          null,
+          [17,1,9,0,0],[28,1,16,0,0],[22,2,13,0,0],[16,4,9,0,0],[22,2,11,2,12],
+          [28,4,15,0,0],[26,4,13,1,14],[26,4,14,2,15],[24,4,12,4,13],[28,6,15,2,16]
+        ]
+      };
+
+      const ALIGN_POS = [
+        null, [], [6,18], [6,22], [6,26], [6,30], [6,34],
+        [6,22,38], [6,24,42], [6,26,46], [6,28,50]
+      ];
+      const ECC_BITS = { L: 1, M: 0, Q: 3, H: 2 };
+
+      const bitLen = (n) => { let l = 0; while (n > 0) { l++; n >>>= 1; } return l; };
+      function bchFormat(ecc, mask) {
+        const data = (ECC_BITS[ecc] << 3) | mask;
+        let d = data << 10;
+        while (bitLen(d) >= bitLen(0x537)) d ^= 0x537 << (bitLen(d) - bitLen(0x537));
+        return ((data << 10) | d) ^ 0x5412;
+      }
+      function bchVersion(ver) {
+        let d = ver << 12;
+        while (bitLen(d) >= bitLen(0x1f25)) d ^= 0x1f25 << (bitLen(d) - bitLen(0x1f25));
+        return (ver << 12) | d;
+      }
+
+      function stringToUtf8Bytes(str) {
+        if (window.TextEncoder) return new TextEncoder().encode(str);
+        const bytes = [];
+        for (let i = 0; i < str.length; i++) {
+          let code = str.charCodeAt(i);
+          if (code < 0x80) bytes.push(code);
+          else if (code < 0x800) bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+          else bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+        }
+        return new Uint8Array(bytes);
+      }
+
+      function createBitBuffer(bytes, ver, totalDataCW) {
+        const bits = [];
+        const push = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+        };
+        push(0b0100, 4); // Byte mode indicator
+        push(bytes.length, ver <= 9 ? 8 : 16);
+        for (let i = 0; i < bytes.length; i++) push(bytes[i], 8);
+        const maxBits = totalDataCW * 8;
+        const term = Math.min(4, maxBits - bits.length);
+        for (let i = 0; i < term; i++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+        const out = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+          out.push(b);
+        }
+        const pads = [0xec, 0x11];
+        let p = 0;
+        while (out.length < totalDataCW) {
+          out.push(pads[p++ % 2]);
+        }
+        return out;
+      }
+
+      function maskFn(mask, r, c) {
+        switch (mask) {
+          case 0: return (r + c) % 2 === 0;
+          case 1: return r % 2 === 0;
+          case 2: return c % 3 === 0;
+          case 3: return (r + c) % 3 === 0;
+          case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+          case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+          case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+          default: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+        }
+      }
+
+      function buildMatrix(ver, ecc, codewords, mask) {
+        const size = 17 + 4 * ver;
+        const mat = Array.from({ length: size }, () => Array(size).fill(null));
+
+        const placeFinder = (r0, c0) => {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = r0 + r, cc = c0 + c;
+              if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+              const inOuter = (r >= 0 && r <= 6 && (c === 0 || c === 6)) || (c >= 0 && c <= 6 && (r === 0 || r === 6));
+              const inCore = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              mat[rr][cc] = inOuter || inCore;
+            }
+          }
+        };
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+
+        // Alignment patterns
+        const pos = ALIGN_POS[ver];
+        for (let i = 0; i < pos.length; i++) {
+          for (let j = 0; j < pos.length; j++) {
+            const r0 = pos[i], c0 = pos[j];
+            if (mat[r0][c0] !== null) continue;
+            for (let r = -2; r <= 2; r++) {
+              for (let c = -2; c <= 2; c++) {
+                mat[r0 + r][c0 + c] = Math.max(Math.abs(r), Math.abs(c)) !== 1;
+              }
+            }
+          }
+        }
+
+        // Timing patterns
+        for (let i = 8; i < size - 8; i++) {
+          if (mat[i][6] === null) mat[i][6] = i % 2 === 0;
+          if (mat[6][i] === null) mat[6][i] = i % 2 === 0;
+        }
+
+        // Dark module
+        mat[size - 8][8] = true;
+
+        // Reserve Format Info slots
+        const fBits = bchFormat(ecc, mask);
+        for (let i = 0; i < 15; i++) {
+          const mod = ((fBits >>> i) & 1) === 1;
+          if (i < 6) mat[i][8] = mod;
+          else if (i < 8) mat[i + 1][8] = mod;
+          else mat[size - 15 + i][8] = mod;
+
+          if (i < 8) mat[8][size - i - 1] = mod;
+          else if (i < 9) mat[8][15 - i] = mod;
+          else mat[8][15 - i - 1] = mod;
+        }
+
+        // Version Info (v >= 7)
+        if (ver >= 7) {
+          const vBits = bchVersion(ver);
+          for (let i = 0; i < 18; i++) {
+            const mod = ((vBits >>> i) & 1) === 1;
+            mat[Math.floor(i / 3)][(i % 3) + size - 11] = mod;
+            mat[(i % 3) + size - 11][Math.floor(i / 3)] = mod;
+          }
+        }
+
+        // Place data bits in zigzag
+        let dir = -1, row = size - 1, bitIdx = 0, byteIdx = 0;
+        for (let col = size - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          while (true) {
+            for (let c = 0; c < 2; c++) {
+              const cc = col - c;
+              if (mat[row][cc] === null) {
+                let dark = false;
+                if (byteIdx < codewords.length) dark = ((codewords[byteIdx] >>> (7 - bitIdx)) & 1) === 1;
+                if (maskFn(mask, row, cc)) dark = !dark;
+                mat[row][cc] = dark;
+                bitIdx++;
+                if (bitIdx === 8) { byteIdx++; bitIdx = 0; }
+              }
+            }
+            row += dir;
+            if (row < 0 || row >= size) {
+              row -= dir;
+              dir = -dir;
+              break;
+            }
+          }
+        }
+        return mat;
+      }
+
+      function scoreMask(mat) {
+        const n = mat.length;
+        let penalty = 0;
+        // Rule 1: runs >= 5
+        for (let r = 0; r < n; r++) {
+          let run = 1;
+          for (let c = 1; c < n; c++) {
+            if (mat[r][c] === mat[r][c - 1]) run++;
+            else { if (run >= 5) penalty += 3 + (run - 5); run = 1; }
+          }
+          if (run >= 5) penalty += 3 + (run - 5);
+        }
+        for (let c = 0; c < n; c++) {
+          let run = 1;
+          for (let r = 1; r < n; r++) {
+            if (mat[r][c] === mat[r - 1][c]) run++;
+            else { if (run >= 5) penalty += 3 + (run - 5); run = 1; }
+          }
+          if (run >= 5) penalty += 3 + (run - 5);
+        }
+        // Rule 2: 2x2 boxes
+        for (let r = 0; r < n - 1; r++) {
+          for (let c = 0; c < n - 1; c++) {
+            const v = mat[r][c];
+            if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) penalty += 3;
+          }
+        }
+        // Rule 4: dark ratio
+        let darkCount = 0;
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (mat[r][c]) darkCount++;
+        const ratio = (darkCount * 100) / (n * n);
+        penalty += Math.floor(Math.abs(ratio - 50) / 5) * 10;
+        return penalty;
+      }
+
+      return function generate(text, ecc = 'M') {
+        const bytes = stringToUtf8Bytes(text);
+        const tbl = RS_TABLE[ecc] || RS_TABLE.M;
+        let ver = -1;
+        for (let v = 1; v <= 10; v++) {
+          const [, g1, d1, g2, d2] = tbl[v];
+          const totalCW = g1 * d1 + g2 * d2;
+          const overhead = 4 + (v <= 9 ? 8 : 16);
+          if (bytes.length * 8 + overhead <= totalCW * 8) { ver = v; break; }
+        }
+        if (ver === -1) {
+          throw new Error('Teks terlalu panjang untuk mode offline (maksimal versi 10). Pendekkan teks atau hubungkan ke internet.');
+        }
+        const [ecPerBlock, g1, d1, g2, d2] = tbl[ver];
+        const totalDataCW = g1 * d1 + g2 * d2;
+        const dataCW = createBitBuffer(bytes, ver, totalDataCW);
+
+        const dataBlocks = [], ecBlocks = [];
+        let off = 0;
+        for (let i = 0; i < g1; i++) {
+          const b = new Uint8Array(dataCW.slice(off, off + d1));
+          off += d1;
+          dataBlocks.push(b);
+          ecBlocks.push(rsEncode(b, ecPerBlock));
+        }
+        for (let i = 0; i < g2; i++) {
+          const b = new Uint8Array(dataCW.slice(off, off + d2));
+          off += d2;
+          dataBlocks.push(b);
+          ecBlocks.push(rsEncode(b, ecPerBlock));
+        }
+
+        const interleaved = [];
+        const maxDataLen = Math.max(d1, d2);
+        for (let i = 0; i < maxDataLen; i++) {
+          for (let b = 0; b < dataBlocks.length; b++) {
+            if (i < dataBlocks[b].length) interleaved.push(dataBlocks[b][i]);
+          }
+        }
+        for (let i = 0; i < ecPerBlock; i++) {
+          for (let b = 0; b < ecBlocks.length; b++) interleaved.push(ecBlocks[b][i]);
+        }
+
+        let bestMat = null, bestPenalty = Infinity;
+        for (let m = 0; m < 8; m++) {
+          const mat = buildMatrix(ver, ecc, interleaved, m);
+          const p = scoreMask(mat);
+          if (p < bestPenalty) { bestPenalty = p; bestMat = mat; }
+        }
+        return { version: ver, moduleCount: bestMat.length, matrix: bestMat };
+      };
+    })();
+
+    /* WCAG Contrast Ratio Calculator for QR Scan Readability */
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+      const n = parseInt(full, 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+    function luminance({ r, g, b }) {
+      const ch = [r, g, b].map((v) => {
+        const s = v / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+    }
+    function contrastStats(fgHex, bgHex) {
+      const lf = luminance(hexToRgb(fgHex));
+      const lb = luminance(hexToRgb(bgHex));
+      const ratio = (Math.max(lf, lb) + 0.05) / (Math.min(lf, lb) + 0.05);
+      return { ratio, inverted: lf > lb };
+    }
+
+    function updateContrastIndicator(fgHex, bgHex) {
+      const banner = document.getElementById('qr-contrast-banner');
+      const text = document.getElementById('qr-contrast-text');
+      const ratioEl = document.getElementById('qr-contrast-ratio');
+      if (!banner || !text || !ratioEl) return;
+
+      const { ratio, inverted } = contrastStats(fgHex, bgHex);
+      ratioEl.textContent = `${ratio.toFixed(1)}:1`;
+      banner.classList.remove('status-ok', 'status-warn', 'status-err');
+
+      if (ratio < 2.6) {
+        banner.classList.add('status-err');
+        text.textContent = 'Kontras terlalu rendah! Kamera HP berisiko gagal memindai QR.';
+      } else if (inverted) {
+        banner.classList.add('status-warn');
+        text.textContent = 'Warna terbalik (QR lebih terang). Sebagian kamera lama sulit memindai.';
+      } else if (ratio < 4.5) {
+        banner.classList.add('status-warn');
+        text.textContent = 'Kontras cukup, tapi disarankan memilih warna lebih gelap untuk hasil optimal.';
+      } else {
+        banner.classList.add('status-ok');
+        text.textContent = 'Kontras sangat baik — optimal untuk pemindaian kamera HP.';
+      }
+    }
+
+    let lastQrData = null;
+    const ECC_LABELS = { L: 'L (7%)', M: 'M (15%)', Q: 'Q (25%)', H: 'H (30%)' };
+
+    function renderQrToCanvas(canvas, qrResult, fgHex, bgHex, targetSize) {
+      const quiet = 4; // Mandatory 4-module quiet zone
+      const totalModules = qrResult.moduleCount + quiet * 2;
+      const modulePx = Math.max(2, Math.floor(targetSize / totalModules));
+      const actualSize = totalModules * modulePx;
+
+      canvas.width = actualSize;
+      canvas.height = actualSize;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = bgHex;
+      ctx.fillRect(0, 0, actualSize, actualSize);
+      ctx.fillStyle = fgHex;
+
+      for (let r = 0; r < qrResult.moduleCount; r++) {
+        for (let c = 0; c < qrResult.moduleCount; c++) {
+          if (qrResult.matrix[r][c]) {
+            ctx.fillRect((c + quiet) * modulePx, (r + quiet) * modulePx, modulePx, modulePx);
+          }
+        }
+      }
+      return actualSize;
+    }
+
+    function encodeQrData(text, ecc) {
+      // Prefer battle-tested qrcode-generator CDN for versions 1–40 if available
+      if (typeof window.qrcode === 'function') {
+        try {
+          // Ensure UTF-8 encoding if stringToBytes exists
+          if (window.qrcode.stringToBytesFuncs && window.qrcode.stringToBytesFuncs['UTF-8']) {
+            window.qrcode.stringToBytes = window.qrcode.stringToBytesFuncs['UTF-8'];
+          }
+          const qr = window.qrcode(0, ecc);
+          qr.addData(text, 'Byte');
+          qr.make();
+          const count = qr.getModuleCount();
+          const matrix = [];
+          for (let r = 0; r < count; r++) {
+            const row = [];
+            for (let c = 0; c < count; c++) row.push(qr.isDark(r, c));
+            matrix.push(row);
+          }
+          const version = Math.round((count - 17) / 4);
+          return { version, moduleCount: count, matrix, engine: 'ISO-18004 Full' };
+        } catch (err) {
+          // Fall through to built-in offline engine
+        }
+      }
+      // Guaranteed pure-JS offline engine
+      const res = OfflineQR(text, ecc);
+      return { ...res, engine: 'Offline Engine' };
+    }
+
+    function generateQrCode(silent = false) {
+      const textEl = document.getElementById('qr-text-input');
+      const fgEl = document.getElementById('qr-fg-color');
+      const bgEl = document.getElementById('qr-bg-color');
+      const eccEl = document.getElementById('qr-ecc-select');
+      const canvas = document.getElementById('qr-preview-canvas');
+      const frame = document.getElementById('qr-preview-frame');
+      if (!textEl || !canvas) return;
+
+      const text = textEl.value.trim();
+      const fgHex = fgEl.value || '#0f172a';
+      const bgHex = bgEl.value || '#ffffff';
+      const ecc = eccEl.value || 'M';
+
+      updateContrastIndicator(fgHex, bgHex);
+      if (frame) frame.style.backgroundColor = bgHex;
+
+      if (!text) {
+        if (!silent) showToast('Masukkan teks atau URL terlebih dahulu.', 'error');
+        return;
+      }
+
+      try {
+        const qrResult = encodeQrData(text, ecc);
+        const resSize = renderQrToCanvas(canvas, qrResult, fgHex, bgHex, 520);
+        lastQrData = { qrResult, fgHex, bgHex, ecc, text };
+
+        document.getElementById('qr-info-modules').textContent = `${qrResult.moduleCount} × ${qrResult.moduleCount}`;
+        document.getElementById('qr-info-version').textContent = `Versi ${qrResult.version}`;
+        document.getElementById('qr-info-ecc').textContent = ECC_LABELS[ecc] || ecc;
+        document.getElementById('qr-info-res').textContent = `${resSize * 2}×${resSize * 2}px`;
+        document.getElementById('qr-engine-badge').textContent = qrResult.engine;
+
+        if (!silent) {
+          playSfx('success');
+          showToast('QR Code berhasil dibuat & siap dipindai!', 'success');
+        }
+      } catch (err) {
+        showToast(err.message || 'Gagal membuat QR Code.', 'error');
+      }
+    }
+
+    function downloadQrPng() {
+      if (!lastQrData) {
+        generateQrCode(true);
+        if (!lastQrData) return;
+      }
+      try {
+        const hiCanvas = document.createElement('canvas');
+        renderQrToCanvas(hiCanvas, lastQrData.qrResult, lastQrData.fgHex, lastQrData.bgHex, 1080);
+        const dataUrl = hiCanvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = `skygen-z07-qr-${Date.now()}.png`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        playSfx('success');
+        showToast('QR Code PNG kualitas tinggi berhasil diunduh!', 'success');
+      } catch (err) {
+        showToast('Gagal mengunduh gambar PNG.', 'error');
+      }
+    }
+
+    /* =================================================================
+       8. EVENT BINDINGS & INITIALIZATION
+    ================================================================= */
+    function bindEvents() {
+      // Intro enter button
+      document.getElementById('btn-enter-app')?.addEventListener('click', () => introController.triggerEnter());
+
+      // Header navigation & controls
+      document.getElementById('nav-brand-btn')?.addEventListener('click', () => navigateTo('dashboard'));
+      document.getElementById('btn-open-theme')?.addEventListener('click', () => openModal('theme-modal'));
+      document.getElementById('btn-close-theme')?.addEventListener('click', () => closeModal('theme-modal'));
+      document.getElementById('theme-modal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'theme-modal') closeModal('theme-modal');
+      });
+
+      document.getElementById('btn-sound-toggle')?.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        safeStorage.set(STORAGE_KEY_SOUND, soundEnabled ? '1' : '0');
+        updateSoundIcons();
+        if (soundEnabled) playSfx('click');
+        showToast(soundEnabled ? 'Suara efek diaktifkan' : 'Suara efek dimatikan', 'info');
+      });
+
+      // PWA modal
+      document.getElementById('btn-open-pwa')?.addEventListener('click', () => openModal('pwa-modal'));
+      document.getElementById('btn-close-pwa')?.addEventListener('click', () => closeModal('pwa-modal'));
+      document.getElementById('btn-pwa-ok')?.addEventListener('click', () => closeModal('pwa-modal'));
+      document.getElementById('pwa-modal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'pwa-modal') closeModal('pwa-modal');
+      });
+      document.getElementById('btn-trigger-pwa-install')?.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        document.getElementById('btn-trigger-pwa-install')?.classList.add('hidden');
+        closeModal('pwa-modal');
+      });
+
+      // Replay Intro
+      document.getElementById('btn-replay-intro')?.addEventListener('click', () => {
+        playSfx('click');
+        introController.start();
+      });
+
+      // Dashboard Feature Cards (click + keyboard accessible)
+      const bindNavCard = (id, target) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', () => navigateTo(target));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            navigateTo(target);
+          }
+        });
+      };
+      bindNavCard('card-goto-wa', 'whatsapp');
+      bindNavCard('card-goto-qr', 'qr');
+
+      // Back buttons using data-nav
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
+      });
+
+      // WhatsApp Diagnostic bindings
+      document.getElementById('wa-diagnostic-form')?.addEventListener('submit', runWhatsAppDiagnostic);
+      document.getElementById('wa-msg-input')?.addEventListener('input', (e) => {
+        const len = e.target.value.length;
+        const counter = document.getElementById('wa-msg-count');
+        if (counter) counter.textContent = `${len} karakter`;
+      });
+      document.querySelectorAll('.cc-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const inp = document.getElementById('wa-phone-input');
+          if (!inp) return;
+          const cc = chip.dataset.cc;
+          const cur = inp.value.replace(/^\+\d{1,3}\s*/, '').replace(/^0/, '');
+          inp.value = `${cc}${cur}`;
+          inp.focus();
+          playSfx('click');
+        });
+      });
+      document.getElementById('btn-wa-reset')?.addEventListener('click', () => {
+        document.getElementById('wa-diagnostic-form')?.reset();
+        document.getElementById('wa-msg-count').textContent = '0 karakter';
+        document.getElementById('wa-result-container')?.classList.add('hidden');
+        playSfx('click');
+        showToast('Form diagnostic dibersihkan.', 'info');
+      });
+      document.getElementById('btn-wa-copy')?.addEventListener('click', () => {
+        const val = document.getElementById('wa-generated-link')?.value || '';
+        if (!val) return showToast('Belum ada tautan untuk disalin.', 'error');
+        if (copyTextToClipboard(val)) {
+          playSfx('success');
+          showToast('Tautan WhatsApp berhasil disalin!', 'success');
+        } else {
+          showToast('Gagal menyalin tautan.', 'error');
+        }
+      });
+
+      // QR Generator bindings
+      const qrTextInput = document.getElementById('qr-text-input');
+      const updateByteCounter = () => {
+        const val = qrTextInput?.value || '';
+        const bLen = window.TextEncoder ? new TextEncoder().encode(val).length : val.length;
+        const el = document.getElementById('qr-byte-count');
+        if (el) el.textContent = `${bLen} bytes`;
+      };
+      qrTextInput?.addEventListener('input', updateByteCounter);
+      updateByteCounter();
+
+      document.querySelectorAll('.qr-preset').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          if (!qrTextInput) return;
+          qrTextInput.value = chip.dataset.qrPreset.replace(/&#10;/g, '\n');
+          updateByteCounter();
+          generateQrCode(true);
+          playSfx('click');
+        });
+      });
+
+      // Color picker <-> hex input syncing
+      const syncColor = (pickerId, hexId) => {
+        const picker = document.getElementById(pickerId);
+        const hex = document.getElementById(hexId);
+        if (!picker || !hex) return;
+        picker.addEventListener('input', () => {
+          hex.value = picker.value.toUpperCase();
+          updateContrastIndicator(
+            document.getElementById('qr-fg-color').value,
+            document.getElementById('qr-bg-color').value
+          );
+          generateQrCode(true);
+        });
+        hex.addEventListener('input', () => {
+          if (/^#[0-9a-fA-F]{6}$/.test(hex.value.trim())) {
+            picker.value = hex.value.trim();
+            generateQrCode(true);
+          }
+        });
+      };
+      syncColor('qr-fg-color', 'qr-fg-hex');
+      syncColor('qr-bg-color', 'qr-bg-hex');
+
+      document.querySelectorAll('[data-fg]').forEach((sw) => {
+        sw.addEventListener('click', () => {
+          const c = sw.dataset.fg;
+          document.getElementById('qr-fg-color').value = c;
+          document.getElementById('qr-fg-hex').value = c.toUpperCase();
+          generateQrCode(true);
+          playSfx('click');
+        });
+      });
+      document.querySelectorAll('[data-bg]').forEach((sw) => {
+        sw.addEventListener('click', () => {
+          const c = sw.dataset.bg;
+          document.getElementById('qr-bg-color').value = c;
+          document.getElementById('qr-bg-hex').value = c.toUpperCase();
+          generateQrCode(true);
+          playSfx('click');
+        });
+      });
+
+      document.getElementById('qr-ecc-select')?.addEventListener('change', () => generateQrCode(true));
+      document.getElementById('btn-qr-swap')?.addEventListener('click', () => {
+        const fg = document.getElementById('qr-fg-color');
+        const bg = document.getElementById('qr-bg-color');
+        const tmp = fg.value;
+        fg.value = bg.value;
+        bg.value = tmp;
+        document.getElementById('qr-fg-hex').value = fg.value.toUpperCase();
+        document.getElementById('qr-bg-hex').value = bg.value.toUpperCase();
+        generateQrCode(true);
+        playSfx('click');
+      });
+
+      document.getElementById('btn-qr-generate')?.addEventListener('click', () => generateQrCode(false));
+      document.getElementById('btn-qr-download')?.addEventListener('click', downloadQrPng);
+      document.getElementById('btn-qr-copy')?.addEventListener('click', () => {
+        const txt = qrTextInput?.value || '';
+        if (!txt.trim()) return showToast('Tidak ada teks sumber untuk disalin.', 'error');
+        if (copyTextToClipboard(txt)) {
+          playSfx('success');
+          showToast('Teks sumber QR berhasil disalin!', 'success');
+        } else {
+          showToast('Gagal menyalin teks.', 'error');
+        }
+      });
+
+      // Gentle periodic expansion hint on Floating Admin Button (desktop & tablet)
+      const waFab = document.getElementById('wa-fab');
+      if (waFab && window.innerWidth >= 480) {
+        setTimeout(() => {
+          waFab.classList.add('expanded');
+          setTimeout(() => waFab.classList.remove('expanded'), 3200);
+        }, 4500);
+      }
+
+      // Keyboard Escape closes open modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal('theme-modal');
+          closeModal('pwa-modal');
+        }
+      });
+
+      // Keep ambient canvas responsive
+      window.addEventListener('resize', () => {
+        resizeAmbientCanvas();
+        rebuildAmbientParticles();
+      });
+    }
+
+    // Boot everything cleanly after window load
+    window.addEventListener('load', () => {
+      updateSoundIcons();
+      applyTheme(activeTheme, true);
+      initPwaSupport();
+      bindEvents();
+      initCardTilt();
+      initScrollReveals();
+      animateAmbient();
+      generateQrCode(true);
+      introController.start();
+    });
+  })();
+  </script>
+</body>
+</html>
